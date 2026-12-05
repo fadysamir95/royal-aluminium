@@ -209,34 +209,39 @@ import { PRODUCTS, PRODUCT_MAP, OPENING_MAP } from "./config/catalog.js";
     }, { passive: true });
   })();
 
-  /* ---------- 4. About: text rises; the picture grows from 70% while scrolling (scrub) ---------- */
+  /* ---------- 4. About: pick a product, its part of the house lights up ---------- */
   (function () {
-    var sec = $(".sec5"), kids = $$(".sec5-text > *"), wrap = $(".img-wrap"), inner = $(".img-inner"), controls = $(".controls");
-    if (!sec) return;
-    function reset() { if (reduce) gsap.set(kids, { autoAlpha: 1, y: 0, clearProps: "transform" }); else gsap.set(kids, { autoAlpha: 0, y: 24 }); }
-    function play() { if (!reduce) gsap.to(kids, { autoAlpha: 1, y: 0, duration: .9, ease: "power3.out", stagger: .12, overwrite: true, clearProps: "transform" }); }
-    reset();
-    ScrollTrigger.create({ trigger: sec, start: "top center", onEnter: play, onEnterBack: play });
-    ScrollTrigger.create({ trigger: sec, start: "top bottom", end: "bottom top", onToggle: function (s) { if (!s.isActive) reset(); } });
-    function showControls(v) {
-      controls.setAttribute("aria-hidden", !v);
-      gsap.to(controls, { y: v ? 0 : 10, autoAlpha: v ? 1 : 0, duration: v ? .5 : .25, ease: v ? "power2.out" : "power2.in" });
+    var sec = $(".ab"); if (!sec) return;
+    var tabs = $$(".ab-tab", sec), regs = $$(".ab-reg", sec), tags = $$(".ab-tag", sec), infos = $$(".ab-info-body", sec), panel = $("#ab-info"), cur = 0, timer = 0, auto = true;
+    function set(i, focus) {
+      cur = i;
+      tabs.forEach(function (o, k) { var on = k === i; o.classList.toggle("is-on", on); o.setAttribute("aria-selected", on); o.tabIndex = on ? 0 : -1; });
+      regs.forEach(function (o, k) { o.classList.toggle("is-on", k === i); });
+      tags.forEach(function (o, k) { o.classList.toggle("is-on", k === i); });
+      infos.forEach(function (o, k) { o.hidden = k !== i; o.classList.toggle("is-on", k === i); });
+      panel.setAttribute("aria-labelledby", "ab-tab-" + i);
+      if (focus) tabs[i].focus();
     }
-    if (reduce) { gsap.set(controls, { autoAlpha: 1, y: 0 }); controls.setAttribute("aria-hidden", "false"); }
-    else {
-      gsap.set(controls, { y: 10 });
-      gsap.timeline({ scrollTrigger: { trigger: wrap, start: "top bottom", end: "center-=100 center", scrub: true,
-        onUpdate: function () { var s = gsap.getProperty(wrap, "scale") || 1; gsap.set(inner, { scale: 1 / s }); },
-        onLeave: function () { showControls(true); }, onEnterBack: function () { showControls(false); } } })
-        .fromTo(wrap, { scale: .7 }, { scale: 1, ease: "none" });
-    }
-    $$(".toggle").forEach(function (t) {
-      t.addEventListener("click", function () {
-        var on = !t.classList.contains("on"); t.classList.toggle("on", on); t.setAttribute("aria-checked", on);
-        t.nextElementSibling.classList.toggle("on", on);
-        gsap.to('.layer[data-z="' + t.dataset.z + '"]', { opacity: on ? 1 : 0, duration: reduce ? 0 : .5, ease: "power2.out" });
+    function user(i, focus) { auto = false; clearInterval(timer); set(i, focus); }
+    tabs.forEach(function (o, i) {
+      o.addEventListener("click", function () { user(i); });
+      if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) o.addEventListener("mouseenter", function () { user(i); });
+      o.addEventListener("keydown", function (e) {
+        var n = tabs.length, d = 0, rtl = getLang() === "ar";
+        if (e.key === "ArrowRight") d = rtl ? -1 : 1; else if (e.key === "ArrowLeft") d = rtl ? 1 : -1;
+        else if (e.key === "Home") { e.preventDefault(); return user(0, true); } else if (e.key === "End") { e.preventDefault(); return user(n - 1, true); }
+        if (d) { e.preventDefault(); user((cur + d + n) % n, true); }
       });
     });
+    $$(".ab-hit", sec).forEach(function (p) { p.addEventListener("click", function () { user(+p.parentNode.dataset.i); }); });
+    // gentle auto-tour while the section is on screen, until the visitor picks something
+    if (!reduce) {
+      ScrollTrigger.create({ trigger: sec, start: "top 70%", end: "bottom 30%",
+        onToggle: function (s) { clearInterval(timer); if (s.isActive && auto) timer = setInterval(function () { set((cur + 1) % tabs.length); }, 3800); } });
+      var els = [$(".ab-head", sec), $(".ab-stage", sec)];
+      gsap.set(els, { autoAlpha: 0, y: 28 });
+      ScrollTrigger.create({ trigger: sec, start: "top 80%", once: true, onEnter: function () { gsap.to(els, { autoAlpha: 1, y: 0, duration: .9, ease: "power3.out", stagger: .15 }); } });
+    }
   })();
 
   /* ---------- 5. Why ROYAL: pick a feature, the picture cross-fades ---------- */
