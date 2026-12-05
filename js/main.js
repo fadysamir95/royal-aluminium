@@ -3,7 +3,7 @@
    index.html and quote.html: every section block below skips itself when its markup is not on the page. */
 import { t, L, getLang, setLang, applyDom } from "./i18n.js";
 import { SITE } from "./config/site.js";
-import { PRODUCTS } from "./config/catalog.js";
+import { PRODUCTS, PRODUCT_MAP, OPENING_MAP } from "./config/catalog.js";
 (function () {
   "use strict";
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -282,51 +282,127 @@ import { PRODUCTS } from "./config/catalog.js";
   window.addEventListener("scroll", hdrScrolled, { passive: true }); hdrScrolled();
   var hdr = $("#hdr"), megaBtn = $(".has-mega"), mega = $("#mega"), backdrop = $(".mega-backdrop"), megaOpen = false;
   var QUOTE = "quote.html";
-  // Mega menu content: [label ar, label en, product id in js/config/catalog.js]
+  // Mega menu content. Items: [label ar, label en, product id (catalog.js), art (img/p-*.svg), short ar, short en]
   var cats = [
-    { n: ["الشبابيك", "Windows"], items: [["شباك ألوميتال", "Aluminum window", "window"], ["شباك سحب", "Sliding window", "sliding"], ["شباك مفصلي", "Hinged window", "hinged"]] },
-    { n: ["الأبواب", "Doors"], items: [["باب ألوميتال", "Aluminum door", "door"]] },
-    { n: ["المطابخ", "Kitchens"], items: [["مطبخ ألوميتال", "Aluminum kitchen", "kitchen"]] },
-    { n: ["القواطع", "Partitions"], items: [["قاطع زجاج وألوميتال", "Glass & aluminum partition", "partition"]] },
-    { n: ["الواجهات", "Facades"], items: [["واجهة زجاج وألوميتال", "Glass & aluminum facade", "facade"]] },
-    { n: ["شغل مخصص", "Custom work"], items: [["شغل ألوميتال مخصص", "Custom aluminum work", "custom"]] }
+    { n: ["الشبابيك", "Windows"], sub: ["اختر نوع الشباك المناسب لمساحتك", "Pick the window type that suits your space"], feat: "window", items: [
+      ["شباك ألوميتال", "Aluminum window", "window", "window", "شبابيك بتصميمات عصرية وعزل ممتاز", "Modern windows with great insulation"],
+      ["شباك سحب", "Sliding window", "sliding", "sliding", "يوفر مساحة ويناسب الأسطح العريضة", "Saves space, suits wide openings"],
+      ["شباك مفصلي", "Hinged window", "hinged", "hinged", "فتح كامل وتهوية ممتازة", "Full opening and great ventilation"]] },
+    { n: ["الأبواب", "Doors"], sub: ["أبواب للمداخل والبلكونات والغرف", "Doors for entrances, balconies and rooms"], feat: "door", items: [["باب ألوميتال", "Aluminum door", "door", "door"]] },
+    { n: ["المطابخ", "Kitchens"], sub: ["مطابخ عملية بتشطيبات متينة", "Practical kitchens with durable finishes"], feat: "kitchen", items: [["مطبخ ألوميتال", "Aluminum kitchen", "kitchen", "kitchen"]] },
+    { n: ["القواطع", "Partitions"], sub: ["قواطع زجاج وألوميتال للمكاتب والمحلات", "Glass & aluminum partitions for offices and shops"], feat: "partition", items: [["قاطع زجاج وألوميتال", "Glass & aluminum partition", "partition", "partition"]] },
+    { n: ["الواجهات", "Facades"], sub: ["واجهات زجاجية بمظهر عصري", "Glass facades with a modern look"], feat: "facade", items: [["واجهة زجاج وألوميتال", "Glass & aluminum facade", "facade", "facade"]] },
+    { n: ["شغل مخصص", "Custom work"], sub: ["نصمم وننفذ حسب طلبك", "Designed and built to your request"], feat: "custom", items: [["شغل ألوميتال مخصص", "Custom aluminum work", "custom", "custom"]] }
   ];
-  var spaces = [["شقق سكنية", "Apartments"], ["فيلات", "Villas"], ["محلات", "Shops"], ["مكاتب", "Offices"], ["مطاعم وكافيهات", "Restaurants & cafes"], ["مصانع ومخازن", "Workshops & warehouses"]];
   var megaCat = 0;
   function pick(pair) { return getLang() === "ar" ? pair[0] : pair[1]; }
-  function renderMega() {
-    var c = cats[megaCat];
-    $$(".mega-cat").forEach(function (o) { o.classList.toggle("is-on", +o.dataset.cat === megaCat); });
-    $("[data-mega-h]").textContent = pick(c.n);
-    $("[data-mega-a]").innerHTML = c.items.map(function (i) { return '<li><a href="' + QUOTE + "?product=" + i[2] + '">' + pick(i) + "</a></li>"; }).join("");
-    $("[data-mega-b]").innerHTML = spaces.map(function (p) { return '<li><a href="' + QUOTE + '">' + pick(p) + "</a></li>"; }).join("");
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); }
+  function itemShort(i) { var p = PRODUCT_MAP[i[2]]; return i[4] ? pick([i[4], i[5]]) : (p ? t(p.short) : ""); }
+  function itemsHtml(c, cls) {
+    return c.items.map(function (i) {
+      return '<a class="' + cls + '" href="' + QUOTE + "?product=" + i[2] + '"><span class="mi-img"><img src="img/p-' + i[3] + '.svg" alt="" loading="lazy" width="56" height="56"></span>' +
+        '<span class="mi-tx"><b>' + esc(pick(i)) + "</b><small>" + esc(itemShort(i)) + "</small></span></a>";
+    }).join("");
   }
+  function renderMega() {
+    var c = cats[megaCat], p = PRODUCT_MAP[c.feat], d = getLang() === "ar" ? 0 : 1;
+    $$(".mega-cat").forEach(function (o) {
+      var on = +o.dataset.cat === megaCat;
+      o.classList.toggle("is-on", on); o.setAttribute("aria-selected", on); o.tabIndex = on ? 0 : -1;
+    });
+    $("#mega-panel").setAttribute("aria-labelledby", "mega-tab-" + megaCat);
+    $("[data-mega-h]").textContent = pick(c.n);
+    $("[data-mega-sub]").textContent = pick(c.sub);
+    $("[data-mega-a]").innerHTML = itemsHtml(c, "mega-item");
+    var chips = (p && p.openings && c.items.length === 1 ? p.openings.map(function (id) { return OPENING_MAP[id] && t(OPENING_MAP[id].name); }).filter(Boolean) : []);
+    $("[data-mega-chips]").innerHTML = chips.map(function (x) { return "<span>" + esc(x) + "</span>"; }).join("");
+    $("[data-mega-chips]").hidden = !chips.length;
+    $("[data-mega-all]").setAttribute("href", QUOTE + "?product=" + c.feat);
+    if (p) {
+      $("[data-mega-feat]").innerHTML = '<a class="mega-feat" href="' + QUOTE + "?product=" + p.id + '"><span class="mf-tag">' + L("منتج مميز", "Featured") + "</span>" +
+        '<span class="mf-img"><img src="img/p-' + (p.art || p.id) + '.svg" alt="" loading="lazy"></span>' +
+        "<b>" + esc(t(p.name)) + "</b><small>" + esc(t(p.short)) + '</small><span class="mf-cta">' + L("استكشف المنتج", "Explore product") +
+        ' <svg class="ic"><use href="#arrow"/></svg></span></a>';
+    }
+    $$("[data-mm-sub]").forEach(function (box) {
+      box.innerHTML = cats.map(function (cc) {
+        return '<p class="mm-sub-h">' + esc(pick(cc.n)) + "</p>" + itemsHtml(cc, "mm-sub-a");
+      }).join("");
+    });
+  }
+  renderMega();
+  document.addEventListener("langchange", renderMega);
   var megaParts = [$("[data-mega-body]"), $("[data-mega-feat]")];
+  var closeTimer = 0;
   function openMega() {
+    clearTimeout(closeTimer);
+    if (megaOpen) return;
     megaOpen = true; megaBtn.setAttribute("aria-expanded", "true");
     var d = reduce ? 0 : 1;
-    gsap.to(mega, { autoAlpha: 1, duration: .4 * d, ease: "power2.out", overwrite: "auto" });
+    gsap.to(mega, { autoAlpha: 1, duration: .35 * d, ease: "power2.out", overwrite: "auto" });
     gsap.to(backdrop, { autoAlpha: 1, duration: .3 * d, ease: "none", overwrite: "auto" });
-    gsap.to(hdr, { "--mm-bg": 1, duration: .45 * d, ease: "power2.out" });
+    gsap.to(hdr, { "--mm-bg": 1, duration: .4 * d, ease: "power2.out" });
     gsap.fromTo(megaParts, { autoAlpha: 0, y: 6 }, { autoAlpha: 1, y: 0, duration: .35 * d, ease: "power2.out", overwrite: "auto" });
   }
   function closeMega() {
+    clearTimeout(closeTimer);
     if (!megaOpen) return; megaOpen = false; megaBtn.setAttribute("aria-expanded", "false");
     var d = reduce ? 0 : 1;
-    gsap.to(mega, { autoAlpha: 0, duration: .3 * d, ease: "power2.in", overwrite: "auto" });
-    gsap.to(backdrop, { autoAlpha: 0, duration: .3 * d, ease: "power2.in", overwrite: "auto" });
-    gsap.to(hdr, { "--mm-bg": 0, duration: .35 * d, ease: "power2.in" });
+    gsap.to(mega, { autoAlpha: 0, duration: .25 * d, ease: "power2.in", overwrite: "auto" });
+    gsap.to(backdrop, { autoAlpha: 0, duration: .25 * d, ease: "power2.in", overwrite: "auto" });
+    gsap.to(hdr, { "--mm-bg": 0, duration: .3 * d, ease: "power2.in" });
   }
+  function setCat(i, focus) {
+    if (i === megaCat) { if (focus) $$(".mega-cat")[i].focus(); return; }
+    var d = reduce ? 0 : .2;
+    gsap.timeline({ defaults: { duration: d, ease: "power2.out" } })
+      .to(megaParts, { y: 4, autoAlpha: 0, overwrite: "auto" })
+      .add(function () { megaCat = i; renderMega(); })
+      .fromTo(megaParts, { y: 4, autoAlpha: 0 }, { y: 0, autoAlpha: 1, overwrite: "auto" });
+    if (focus) $$(".mega-cat")[i].focus();
+  }
+  var canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  megaBtn.setAttribute("aria-haspopup", "true"); megaBtn.setAttribute("aria-controls", "mega");
   megaBtn.addEventListener("click", function (e) { e.stopPropagation(); megaOpen ? closeMega() : openMega(); });
   backdrop.addEventListener("click", closeMega);
-  $$(".mega-cat").forEach(function (b) {
-    b.addEventListener("click", function () {
-      if (b.classList.contains("is-on")) return;
-      gsap.timeline({ defaults: { duration: reduce ? 0 : .25, ease: "power2.out" } })
-        .to(megaParts, { y: 6, autoAlpha: 0, overwrite: "auto" })
-        .add(function () { megaCat = +b.dataset.cat; renderMega(); })
-        .fromTo(megaParts, { y: 6, autoAlpha: 0 }, { y: 0, autoAlpha: 1, overwrite: "auto" });
+  // Hover-intent: short delay in both directions so crossing the gap between the nav and the panel never closes it.
+  if (canHover) {
+    var over = function () { clearTimeout(closeTimer); if (!megaOpen && !isPhone()) closeTimer = setTimeout(openMega, 120); };
+    var out = function () { clearTimeout(closeTimer); if (megaOpen) closeTimer = setTimeout(closeMega, 260); };
+    [megaBtn, mega].forEach(function (el) { el.addEventListener("mouseenter", over); el.addEventListener("mouseleave", out); });
+  }
+  $$(".mega-cat").forEach(function (b, idx, all) {
+    b.addEventListener("click", function () { setCat(+b.dataset.cat); });
+    if (canHover) b.addEventListener("mouseenter", function () { setCat(+b.dataset.cat); });
+    b.addEventListener("keydown", function (e) {
+      var k = e.key, n = all.length, i = +b.dataset.cat;
+      if (k === "ArrowDown" || k === "ArrowUp") { e.preventDefault(); setCat((i + (k === "ArrowDown" ? 1 : n - 1)) % n, true); }
+      else if (k === "Home") { e.preventDefault(); setCat(0, true); }
+      else if (k === "End") { e.preventDefault(); setCat(n - 1, true); }
+      else if (k === "ArrowRight" || k === "ArrowLeft") {
+        var toward = (k === "ArrowLeft") === (getLang() === "ar"); // toward the products column
+        if (toward) { var f = $(".mega-item", mega); if (f) { e.preventDefault(); f.focus(); } }
+      }
     });
+  });
+  mega.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { closeMega(); megaBtn.focus(); e.stopPropagation(); }
+    else if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+      var towardCats = (e.key === "ArrowRight") === (getLang() === "ar");
+      if (towardCats && e.target.closest(".mega-mid")) { e.preventDefault(); $$(".mega-cat")[megaCat].focus(); }
+    }
+  });
+  megaBtn.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowDown") { e.preventDefault(); openMega(); setTimeout(function () { $$(".mega-cat")[megaCat].focus(); }, 60); }
+  });
+  // Mobile menu: expandable products list
+  $$(".mm-acc").forEach(function (btn) {
+    var box = $("#" + btn.getAttribute("aria-controls"));
+    btn.addEventListener("click", function () {
+      var open = btn.getAttribute("aria-expanded") !== "true";
+      btn.setAttribute("aria-expanded", open); box.hidden = !open;
+    });
+    box.addEventListener("click", function (e) { if (e.target.closest("a")) closeMenu(); });
   });
 
   /* Search: the input grows out of the circle (.5s) */
