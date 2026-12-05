@@ -29,6 +29,9 @@ const ICON = {
   check: svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 30),
   tick: svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 18),
   arrow: '<svg class="ic" aria-hidden="true"><use href="#arrow"/></svg>',
+  ruler: svg('<path d="M3.5 16.5 16.5 3.5l4 4-13 13z"/><path d="m7 13 2 2M10 10l2 2M13 7l2 2"/>', 26),
+  pencil: svg('<path d="M4 20h4L19 9a2.1 2.1 0 0 0-3-3L5 17z"/><path d="m14.5 7.5 3 3"/>', 16),
+  bag: svg('<path d="M6 8h12l1 12H5z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>', 24),
 };
 const productImg = (p) => `<img src="img/p-${p.art}.svg" alt="" width="300" height="300" loading="lazy">`;
 
@@ -134,15 +137,15 @@ function itemCard(it, i) {
         <button type="button" data-action="qty-inc" data-id="${it.id}" aria-label="${L("زيادة", "Increase")}">+</button></div>
         <span class="q-err" data-err="${it.id}-qty" role="alert">${showErrors && e.qty ? e.qty : ""}</span></div>
       ${dim("width", dimLabel(it, "width"), `${p.limits.minW}–${p.limits.maxW}`)}${dim("height", dimLabel(it, "height"), `${p.limits.minH}–${p.limits.maxH}`)}
-      <div class="fld q-full"><label for="${it.id}-n">${L("ملاحظات (اختياري)", "Notes (optional)")}</label>
+      <div class="fld q-full"><label for="${it.id}-n"><span class="q-lab-ic">${ICON.pencil}</span>${L("ملاحظات (اختياري)", "Notes (optional)")}</label>
         <input class="inp" id="${it.id}-n" data-field="notes" data-id="${it.id}" maxlength="300" value="${esc(it.notes)}" placeholder="${L("مثال: الدور الثالث، شباك المطبخ", "e.g. third floor, kitchen window")}"></div>
     </div>
     <p class="q-area" data-area="${it.id}">${area !== null ? `${L("المساحة", "Area")}: <span class="num">${fmtNum(area, 2)}</span> ${L("م² للقطعة", "m² per piece")}` : ""}</p></div>`;
 }
 
 function stepMeasure() {
-  return `<div class="q-step"><h2 class="q-h">${L("دخّل المقاسات", "Enter measurements")}</h2>
-  <p class="small">${L("اكتب العرض والارتفاع بالسنتيمتر لكل قطعة. تقدر تضيف أكتر من عنصر.", "Enter width and height in cm for each piece. You can add several items.")}</p>
+  return `<div class="q-step"><div class="q-step-h"><span class="q-step-ic">${ICON.ruler}</span><div><h2 class="q-h">${L("أدخل المقاسات", "Enter measurements")}</h2>
+  <p class="small">${L("حدد نوع المنتج، ثم أدخل الأبعاد والكمية لكل قطعة.", "Choose the product type, then enter dimensions and quantity for each piece.")}</p></div></div>
   ${state.items.map(itemCard).join("")}
   <button class="q-add" type="button" data-action="add-item">${ICON.plus}${L("إضافة عنصر آخر", "Add another item")}</button>
   <p class="small q-foot">${L("ملحوظة: رفع صور مرجعية غير متاح حاليًا، تقدر تبعتها لنا على واتساب بعد إرسال الطلب.", "Note: reference image upload is not available yet; you can send images via WhatsApp after submitting.")}</p>
@@ -261,12 +264,14 @@ function renderSummary() {
   const rows = state.items.map((it, i) => {
     const l = est.lines[i];
     return `<li><img class="q-sum-img" src="img/p-${PRODUCT_MAP[it.productId].art}.svg" alt="" width="44" height="44"><div class="q-sum-body"><div class="row"><b>${esc(itemTitle(it, i))} × ${fmtNum(it.qty)}</b><span>${l.status === "priced" ? fmtMoney(l.subtotal) : l.status === "manual" ? L("يدوي", "Manual") : "—"}</span></div>
-      <span class="num">${it.width ? esc(it.width) : "—"} × ${it.height ? esc(it.height) : "—"}</span> ${L("سم", "cm")}${specText(it) ? `<br><small>${esc(specText(it))}</small>` : ""}</div></li>`;
+      <span class="q-sum-size">${it.width && it.height ? `${L("مقاس", "Size")}: <span class="num">${esc(it.width)} × ${esc(it.height)}</span> ${L("سم", "cm")}` : L("لم تُدخل المقاس بعد", "Size not entered yet")}</span>${specText(it) ? `<br><small>${esc(specText(it))}</small>` : ""}</div>
+      <button class="q-sum-del" type="button" data-action="remove" data-id="${it.id}" aria-label="${L("حذف العنصر", "Remove item")}" title="${L("حذف", "Remove")}">${ICON.trash}</button></li>`;
   }).join("");
   const incomplete = est.lines.some((l) => l.status === "invalid");
   const totalTxt = incomplete ? "—" : est.status === "priced" ? fmtMoney(est.total) : est.status === "manual" ? L("تسعير يدوي", "Manual quote") : "—";
-  $sum.innerHTML = `<h3>${L("ملخص الطلب", "Quotation summary")}<span class="cnt">${fmtNum(state.items.length)} ${L("عنصر", "items")}</span></h3>
+  $sum.innerHTML = `<h3><span class="q-sum-t"><span class="q-sum-ic">${ICON.bag}</span>${L("ملخص الطلب", "Quotation summary")}</span><span class="cnt">${fmtNum(state.items.length)} ${L("عنصر", "items")}</span></h3>
     ${state.items.length ? `<ul class="q-sum-items">${rows}</ul>` : `<p class="q-sum-empty">${L("لم تضف أي منتج بعد.", "No products added yet.")}</p>`}
+    ${state.items.length && state.step >= 1 && state.step <= 4 ? `<button class="q-sum-add" type="button" data-action="summary-add">${ICON.plus}${L("إضافة منتج آخر", "Add another product")}</button>` : ""}
     ${est.isSample && state.items.length ? `<p class="q-sample">${L("بيانات أسعار تجريبية", "Sample pricing data")}</p>` : ""}
     <div class="q-sum-total"><span>${L("الإجمالي التقديري", "Estimated total")}</span><strong>${totalTxt}</strong></div>
     <p class="q-sum-note">${disclaimer()}</p>`;
@@ -328,6 +333,7 @@ function onClick(e) {
     case "next": next(); break;
     case "back": go(Math.max(0, state.step - 1)); break;
     case "goto": { const j = Number(b.dataset.i); if (j !== state.step && canReach(j)) go(j); break; }
+    case "summary-add": go(0); break;
     case "add-item": { const last = state.items[state.items.length - 1]; const n = addItem(last?.productId || "window"); save(); render(); document.getElementById(`${n.id}-width`)?.focus(); break; }
     case "dup": { const c = duplicateItem(id); save(); render(); if (c) toast(L("تم تكرار العنصر", "Item duplicated")); break; }
     case "remove": removeItem(id); save(); if (!state.items.length) go(0); else render(); toast(L("تم حذف العنصر", "Item removed")); break;

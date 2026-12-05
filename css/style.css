@@ -377,7 +377,6 @@ textarea.inp{resize:vertical}
    Quotation calculator (quote.html). Built from the template's own parts:
    --bg page, white rounded cards, .inp/.fld fields, .btn-wide/.btn-out buttons,
    ===================================================================== */
-.page-quote .hdr::after{opacity:1}
 .q-head{max-width:1440px;margin:0 auto;padding:8.5rem 1rem 2.5rem;text-align:center}
 .q-head .secondary{max-width:64ch;margin:0 auto}
 .q-wrap{display:grid;grid-template-columns:minmax(0,1fr) 22rem;gap:1.75rem;align-items:start;max-width:1440px;margin:0 auto;padding:0 1rem 6rem}
@@ -405,7 +404,7 @@ textarea.inp{resize:vertical}
 .qprod{display:flex;flex-direction:column;gap:.75rem;padding:1.125rem;background:#fff;border:2px solid transparent;border-radius:1.25rem;box-shadow:0 .1px 20px 0 #efefef;text-align:start;transition:transform .28s cubic-bezier(.22,.61,.36,1),box-shadow .28s ease,border-color .2s}
 .qprod:hover{transform:translateY(-6px);box-shadow:0 12px 28px rgba(0,0,0,.1),0 2px 8px rgba(0,0,0,.05)}
 .qprod[aria-pressed=true]{border-color:var(--cobalt)}
-.qprod img{width:100%;max-width:8rem;aspect-ratio:1;object-fit:contain;margin:0 auto;mix-blend-mode:multiply}
+.qprod img{width:100%;max-width:6.5rem;height:auto;aspect-ratio:1;object-fit:contain;margin:0 auto;mix-blend-mode:multiply}
 .qp-t{display:flex;flex-direction:column;gap:.5rem}
 .pt-name{font-weight:500;font-size:1rem;line-height:1.4}
 .qp-d{display:flex;flex-wrap:wrap;gap:.5rem}
@@ -571,9 +570,7 @@ body.page-quote{
   --cobalt:var(--navy);--cobalt-d:var(--navy-d);--sun:var(--teal);--glass:rgba(16,43,85,.78);
   background:var(--bg);
 }
-.page-quote .hdr::after{box-shadow:0 1px 0 var(--line)}
 .page-quote .menu-link:hover,.page-quote .menu-link[aria-expanded=true]{background:var(--teal-l)}
-.page-quote .menu-link[aria-current=page]{box-shadow:inset 0 -2px 0 var(--teal);border-radius:0}
 .page-quote .circ:hover,.page-quote .circ.is-on{background:var(--navy-d)}
 
 /* heading */
@@ -1069,3 +1066,84 @@ section[id],footer[id]{scroll-margin-top:5rem}
 .ab-meta span{padding:.25rem .7rem;border-radius:999px;background:var(--teal-l,#ddf2f4);color:var(--cobalt);font-size:.8125rem;font-weight:600}
 .ab-tabs{gap:.5rem}
 @media (max-width:560px){.ab-scene{aspect-ratio:4/3}}
+
+/* ---------- Quotation page: compact intro, card layout, summary (header now shared with the home page) ---------- */
+.page-quote .q-head{padding:7rem 1rem 1.25rem}
+@media (min-width:1081px){.page-quote .q-head{padding-top:8rem}}
+.page-quote .q-head .small{display:flex;align-items:center;justify-content:center;gap:.9rem;margin-bottom:.5rem;font-size:.9375rem;letter-spacing:0;text-transform:none}
+.page-quote .q-head .small::before,.page-quote .q-head .small::after{content:"";width:2.25rem;height:2px;border-radius:2px;background:var(--teal)}
+.page-quote .q-head .primary{font-size:clamp(2.25rem,4.4vw,3.5rem);line-height:1.15;margin:0 0 .75rem}
+.page-quote .q-head .secondary{max-width:66ch;font-size:clamp(.9375rem,1.2vw,1.0625rem);line-height:1.8}
+.page-quote .q-wrap{padding-bottom:5rem;gap:1.5rem}
+@media (min-width:1081px) and (max-width:1279px){.page-quote .q-wrap{grid-template-columns:minmax(0,1fr) 19rem}}
+.page-quote .q-steps{margin-bottom:1.5rem}
+.page-quote .q-steps li:not(:last-child)::after{height:3px;background:#d3dbe4;opacity:1;transition:background-color .4s ease}
+.page-quote .q-steps .n{transition:background-color .3s,border-color .3s,color .3s,box-shadow .3s,transform .3s}
+.page-quote .q-steps button.is-on .n{transform:scale(1.06)}
+.page-quote #q-step{background:#fff;border:1px solid var(--line);border-radius:1.5rem;box-shadow:0 12px 32px rgba(16,43,85,.06);padding:clamp(1.25rem,2.6vw,2rem)}
+.page-quote .q-step-h{display:flex;align-items:flex-start;gap:.9rem;padding-bottom:1.25rem;margin-bottom:1.5rem;border-bottom:1px solid var(--line)}
+.page-quote .q-step-ic{display:grid;place-items:center;width:2.75rem;height:2.75rem;flex:none;border-radius:.9rem;background:var(--teal-l);color:var(--teal-d)}
+.page-quote .q-step-h .q-h{font-size:clamp(1.375rem,2.4vw,1.75rem);margin:0 0 .15rem}
+.page-quote .q-step-h .small{margin:0;font-size:.875rem}
+.page-quote .q-item{background:transparent;border:0;box-shadow:none;border-radius:0;padding:0;margin-bottom:1.5rem}
+.page-quote .q-item+.q-item{padding-top:1.5rem;border-top:1px dashed var(--line)}
+.page-quote .q-item-h{margin-bottom:1.25rem;padding:.6rem .9rem;background:var(--bg);border:1px solid var(--line);border-radius:1rem}
+.page-quote .q-item.invalid .q-item-h{border-color:#c4152f}
+.page-quote .q-item-h img{width:2.75rem;height:2.75rem;background:#fff}
+.page-quote .q-fields{grid-template-columns:minmax(0,1.5fr) minmax(0,1.1fr) repeat(2,minmax(0,1fr));gap:1rem}
+@media (max-width:900px){.page-quote .q-fields{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.page-quote .q-fields{grid-template-columns:1fr}}
+.page-quote .fld>label{display:flex;align-items:center;gap:.35rem;margin-bottom:.4rem}
+.q-lab-ic{display:inline-grid;color:var(--teal)}
+.q-lab-ic svg{width:1rem;height:1rem}
+.page-quote .q-area:empty{display:none}
+.page-quote .q-nav{margin-top:1.75rem}
+/* summary */
+.page-quote .q-sum{padding:1.5rem 1.5rem 1.35rem}
+.page-quote .q-sum h3{align-items:center}
+.q-sum-t{display:inline-flex;align-items:center;gap:.6rem;font-size:1.0625rem}
+.q-sum-ic{display:inline-grid;color:#5fd6e2}
+.q-sum-ic svg{width:1.5rem;height:1.5rem}
+.page-quote .q-sum-items li{align-items:center}
+.q-sum-size{font-size:.8125rem;color:#aebbd0}
+.q-sum-del{display:grid;place-items:center;width:2rem;height:2rem;flex:none;border-radius:50%;color:#aebbd0;transition:background-color .2s,color .2s}
+.q-sum-del svg{width:1rem;height:1rem}
+.q-sum-del:hover,.q-sum-del:focus-visible{background:rgba(255,255,255,.12);color:#fff}
+.q-sum-add{display:inline-flex;align-items:center;gap:.5rem;margin-top:.5rem;padding:.55rem 1.1rem;border-radius:2rem;background:var(--teal-l);color:var(--navy);font-size:.875rem;font-weight:600;transition:background-color .2s,transform .2s}
+.q-sum-add svg{width:1rem;height:1rem}
+.q-sum-add:hover{background:#c9ecf0;transform:translateY(-1px)}
+.page-quote .q-sum-total{margin-top:1.1rem;padding-top:1.1rem}
+.page-quote .q-sum-total>span{font-size:1.0625rem;font-weight:600;color:#fff}
+.page-quote .q-sum-total strong{padding:.4rem 1.15rem;font-size:1.5rem;font-weight:700;box-shadow:0 6px 18px rgba(12,155,170,.35)}
+.page-quote .q-sum-note{font-size:.75rem}
+@media (min-width:1081px){.page-quote .q-side{top:7rem}.page-quote .q-sum-items{max-height:34vh}}
+@media (prefers-reduced-motion:reduce){.page-quote .q-steps li::after,.page-quote .q-steps .n{transition:none}}
+.page-quote .q-step-ic svg{width:1.5rem;height:1.5rem}
+
+@media (min-width:1081px){
+  .page-quote .q-side{position:static;align-self:stretch}
+  .page-quote .q-sumwrap{position:sticky;top:7rem}
+}
+
+/* villa as an architectural backdrop for the left column.
+   Root cause of the old overlap: the image was placed 4.5rem from the top of <main>, but the fixed header is 7rem tall at rest.
+   --hdr-h is now the one source of truth for the resting header height: <main> reserves it, and the image starts right below it. */
+:root{--hdr-h:5.5rem}
+@media (min-width:1081px){:root{--hdr-h:7rem}}
+.page-quote .q{position:relative;isolation:isolate;padding-top:var(--hdr-h)}
+.page-quote .q-head,.page-quote .q-wrap{position:relative;z-index:1}
+.page-quote .q-head{padding-top:1.25rem}
+.q-bg{position:absolute;z-index:-1;top:var(--hdr-h);left:0;width:min(62vw,1100px);height:clamp(34rem,78vh,44rem);pointer-events:none;overflow:hidden;
+  -webkit-mask-image:linear-gradient(to right,#000 0,#000 36%,rgba(0,0,0,.85) 44%,rgba(0,0,0,.62) 52%,rgba(0,0,0,.38) 60%,rgba(0,0,0,.18) 68%,rgba(0,0,0,.06) 74%,transparent 80%),linear-gradient(to top,transparent 0,#000 38%),linear-gradient(to bottom,transparent 0,#000 7%);
+  mask-image:linear-gradient(to right,#000 0,#000 36%,rgba(0,0,0,.85) 44%,rgba(0,0,0,.62) 52%,rgba(0,0,0,.38) 60%,rgba(0,0,0,.18) 68%,rgba(0,0,0,.06) 74%,transparent 80%),linear-gradient(to top,transparent 0,#000 38%),linear-gradient(to bottom,transparent 0,#000 7%);
+  -webkit-mask-composite:source-in;mask-composite:intersect}
+.q-bg img{display:block;width:100%;height:100%;object-fit:cover;object-position:42% 50%}
+@media (min-width:1081px){
+  /* heading and steps live in the form column, clear of the picture */
+  .page-quote .q-head{padding-left:calc(4.6875rem + 22rem + 1.5rem)}
+  .page-quote .q-side{padding-top:6rem}
+}
+@media (min-width:1081px) and (max-width:1279px){.page-quote .q-head{padding-left:calc(4.6875rem + 19rem + 1.5rem)}.q-bg{width:min(68vw,1100px)}}
+@media (max-width:1080px){.q-bg{display:none}}
+.page-quote .q-steps{padding:.75rem 1rem;border-radius:0;background:linear-gradient(to right,transparent 0,rgba(245,247,250,.9) 24%);-webkit-backdrop-filter:none;backdrop-filter:none}
+@media (max-width:1080px){.page-quote .q-steps{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0}}

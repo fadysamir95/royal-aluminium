@@ -277,7 +277,7 @@ import { PRODUCTS, PRODUCT_MAP, OPENING_MAP } from "./config/catalog.js";
   var hdrScrolled = function () {
     var h = $("#hdr"); if (!h) return;
     var y = window.scrollY || 0, on = h.classList.contains("is-scrolled");
-    if (!on && y > 40) h.classList.add("is-scrolled"); else if (on && y < 10) h.classList.remove("is-scrolled");
+    if (!on && y > 40) h.classList.add("is-scrolled"); else if (on && y < 4) h.classList.remove("is-scrolled");
   };
   window.addEventListener("scroll", hdrScrolled, { passive: true }); hdrScrolled();
   var hdr = $("#hdr"), megaBtn = $(".has-mega"), mega = $("#mega"), backdrop = $(".mega-backdrop"), megaOpen = false;
