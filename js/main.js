@@ -54,6 +54,15 @@ import { PRODUCTS, PRODUCT_MAP, OPENING_MAP } from "./config/catalog.js";
     if (!el) return;
     if (smoother) smoother.scrollTo(el, true, "top 76px"); else el.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
   }
+  // Arriving with a #section in the URL (e.g. about.html -> index.html#solutions): the smooth-scroll wrapper breaks the
+  // browser's own jump, so scroll there once the preloader and smoother are ready.
+  function jumpToHash() {
+    var id = location.hash; if (!id || id.length < 2) return;
+    var el; try { el = document.querySelector(id); } catch (e) { return; }
+    if (!el) return;
+    setTimeout(function () { ScrollTrigger.refresh(); if (smoother) smoother.scrollTo(el, false, "top 76px"); else el.scrollIntoView(); }, 350);
+  }
+  if (window.__PRELOADER_DONE__) jumpToHash(); else window.addEventListener("preloader:done", jumpToHash, { once: true });
   document.addEventListener("click", function (e) {
     var a = e.target.closest('a[href^="#"]'); if (!a) return;
     var id = a.getAttribute("href"); if (id.length < 2) return;
