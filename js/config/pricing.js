@@ -34,13 +34,12 @@ export const PRICING = {
     custom: { method: 'manual' },
   },
 
-  // Aluminum profile / system adjustments, applied on the product base price.
-  // Can be overridden per product: profileOverrides[productId][profileId].
-  profiles: {
-    'series-a': { method: 'multiplier', value: 1.0 },
-    'series-b': { method: 'multiplier', value: 1.15 },
-    'series-c': { method: 'multiplier', value: 1.35 },
-  },
+  // Aluminum profile / system price effect, keyed by profile id from catalog.js (e.g. 'alumil-m9400').
+  // Intentionally EMPTY: no approved prices exist yet. A selected system without an entry here is flagged
+  // "needs workshop confirmation" and the item falls back to a manual quotation (the engine never guesses).
+  // Add an approved entry like: 'alumil-m9400': { method: 'multiplier', value: 1.1 }
+  // or per product through profileOverrides: { window: { 'alumil-m9400': { method: 'multiplier', value: 1.1 } } }.
+  profiles: {},
   profileOverrides: {},
 
   // Opening system surcharge (per unit).

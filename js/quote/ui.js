@@ -1,7 +1,7 @@
 // Quotation calculator UI (quote.html). Orchestrates: catalog (config) + pricing engine + form state + delivery.
 // No prices or business rules live here; markup/classes follow the site template (css/style.css, "Quotation calculator").
 
-import { PRODUCTS, PRODUCT_MAP, PROFILE_MAP, OPENING_MAP, GLASS_MAP, OPTION_MAP, profilesFor, openingsFor, glassFor, optionsFor } from "../config/catalog.js";
+import { QUOTE_PRODUCTS, LEGACY_PRODUCTS, PRODUCT_MAP, PROFILE_MAP, PROFILE_BRANDS, BRAND_MAP, SYSTEM_TYPES, profileLabel, OPENING_MAP, GLASS_MAP, OPTION_MAP, profilesFor, openingsFor, glassFor, optionsFor } from "../config/catalog.js";
 import { PRICING } from "../config/pricing.js";
 import { SITE, whatsappLink } from "../config/site.js";
 import { calculateQuotation } from "../pricing/engine.js";
@@ -31,7 +31,18 @@ const ICON = {
   arrow: '<svg class="ic" aria-hidden="true"><use href="#arrow"/></svg>',
   ruler: svg('<path d="M3.5 16.5 16.5 3.5l4 4-13 13z"/><path d="m7 13 2 2M10 10l2 2M13 7l2 2"/>', 26),
   pencil: svg('<path d="M4 20h4L19 9a2.1 2.1 0 0 0-3-3L5 17z"/><path d="m14.5 7.5 3 3"/>', 16),
+  cube: svg('<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/>', 26),
+  go: svg('<path d="M5 12h14M13 6l6 6-6 6"/>', 18),
   bag: svg('<path d="M6 8h12l1 12H5z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>', 24),
+};
+// Product-selection cards: photo + short Arabic copy per main category (ids = catalog.js product ids).
+const CARD = {
+  window: { img: "modern-window", n: ["شبابيك ألوميتال", "Aluminum Windows"], d: ["شبابيك جرار ومفصلي وقلاب.", "Sliding, hinged and tilt windows."], ic: '<rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M12 4v16M4 12h16"/>' },
+  door: { img: "modern-door", n: ["أبواب ألوميتال", "Aluminum Doors"], d: ["أبواب المداخل والبلكونات.", "Entrance and balcony doors."], ic: '<rect x="6" y="3" width="12" height="18" rx="1.5"/><path d="M14.5 12h.01"/>' },
+  kitchen: { img: "aluminum-kitchen", n: ["مطابخ ألوميتال", "Aluminum Kitchens"], d: ["تصميمات تناسب مختلف المساحات.", "Designs that suit every space."], ic: '<rect x="3" y="4" width="18" height="6" rx="1"/><rect x="3" y="12" width="18" height="8" rx="1"/><path d="M9 7h6M9 16h6"/>' },
+  partition: { img: "modern-meeting-room", n: ["قواطع ألوميتال", "Aluminum Partitions"], d: ["فواصل داخلية للمكاتب والمساحات المختلفة.", "Interior dividers for offices and other spaces."], ic: '<rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M9 4v16M15 4v16"/>' },
+  facade: { img: "glass-curtain-wall", n: ["واجهات زجاجية", "Glass Facades"], d: ["واجهات زجاج وألومنيوم للمحلات والمباني.", "Glass and aluminum facades for shops and buildings."], ic: '<path d="M5 21V4h9v17M14 9h5v12M3 21h18M8 8h3M8 12h3M8 16h3"/>' },
+  custom: { img: "modern-aluminum-pergola", n: ["شغل ألوميتال مخصص", "Custom Aluminum Work"], d: ["تصميمات وتنفيذ حسب احتياجات مشروعك.", "Designs and execution to your project's needs."], ic: '<circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8"/>' },
 };
 const productImg = (p) => `<img src="img/p-${p.art}.svg" alt="" width="300" height="300" loading="lazy">`;
 
@@ -58,7 +69,7 @@ export function itemErrors(it) {
 const stepValid = (s) => {
   if (s === 0) return state.items.length > 0;
   if (s === 1) return state.items.length > 0 && state.items.every((i) => !Object.keys(itemErrors(i)).length);
-  if (s === 2) return state.items.every((i) => (!profilesFor(i.productId).length || i.profileId) && (!openingsFor(i.productId).length || i.openingId) && (!glassFor(i.productId).length || i.glassId));
+  if (s === 2) return state.items.every((i) => (!openingsFor(i.productId).length || i.openingId) && (!glassFor(i.productId).length || i.glassId));
   return state.items.length > 0;
 };
 const canReach = (j) => { for (let s = 0; s < j; s++) if (!stepValid(s)) return false; return true; };
@@ -90,7 +101,7 @@ const dimLabel = (it, k) => { const lb = PRODUCT_MAP[it.productId].labels?.[k]; 
 function componentLabel(c) {
   switch (c.key) {
     case "product": return L("السعر الأساسي", "Base price");
-    case "profile": return `${L("النظام", "System")}: ${t(PROFILE_MAP[c.id]?.name)}`;
+    case "profile": return `${L("نظام القطاع", "Profile system")}: ${profileLabel(c.id)}`;
     case "opening": return `${L("نظام الفتح", "Opening")}: ${t(OPENING_MAP[c.id]?.name)}`;
     case "glass": return t(GLASS_MAP[c.id]?.name);
     default: return t(OPTION_MAP[c.id]?.name);
@@ -98,7 +109,7 @@ function componentLabel(c) {
 }
 function specText(it) {
   return [
-    it.profileId && t(PROFILE_MAP[it.profileId]?.name),
+    it.profileId && profileLabel(it.profileId),
     it.openingId && t(OPENING_MAP[it.openingId]?.name),
     it.glassId && t(GLASS_MAP[it.glassId]?.name),
     ...Object.entries(it.options || {}).filter(([, v]) => v).map(([k, v]) => t(OPTION_MAP[k].name) + (v > 1 ? ` ×${v}` : "")),
@@ -108,12 +119,15 @@ const navRow = (back, nextLabel) => `<div class="q-nav">${back ? `<button class=
 
 /* ---------------- step renderers ---------------- */
 function stepProduct() {
-  const counts = {}; state.items.forEach((i) => { counts[i.productId] = (counts[i.productId] || 0) + 1; });
-  return `<div class="q-step"><h2 class="q-h">${L("اختار نوع المنتج", "Choose a product type")}</h2>
-  <p class="small">${state.items.length ? L("تقدر تضيف أنواع تانية لنفس عرض السعر.", "You can add other types to the same quotation.") : L("ابدأ بنوع الشغل اللي محتاجه. تقدر تضيف أكتر من منتج بعد كده.", "Start with the type of work you need. You can add more products later.")}</p>
-  <div class="q-grid">${PRODUCTS.map((p) => `<button type="button" class="qprod" data-action="pick-product" data-id="${p.id}" aria-pressed="${counts[p.id] ? "true" : "false"}">
-    ${productImg(p)}<span class="qp-t"><span class="pt-name">${t(p.name)}</span><span class="qp-d">${counts[p.id] ? `<i class="on">${L(`مضاف: ${fmtNum(counts[p.id])}`, `Added: ${counts[p.id]}`)}</i>` : `<i>${t(p.short)}</i>`}</span></span></button>`).join("")}</div>
-  ${navRow(false, state.items.length ? L("التالي: المقاسات", "Next: Measurements") : "")}</div>`;
+  const counts = {}; state.items.forEach((i) => { const id = LEGACY_PRODUCTS[i.productId]?.productId || i.productId; counts[id] = (counts[id] || 0) + 1; });
+  const cardIc = (d) => `<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  return `<div class="q-step"><div class="q-step-h"><span class="q-step-ic">${ICON.cube}</span><div><h2 class="q-h">${L("اختر نوع المنتج", "Choose a product type")}</h2>
+  <p class="small">${L("ابدأ باختيار نوع الشغل المطلوب، ويمكنك إضافة أكثر من منتج إلى طلبك.", "Start by choosing the type of work you need. You can add more than one product to your request.")}</p></div></div>
+  <div class="q-grid qpc-grid">${QUOTE_PRODUCTS.map((p) => { const c = CARD[p.id] || {}; const n = counts[p.id] || 0;
+    return `<button type="button" class="qpc" data-action="pick-product" data-id="${p.id}" aria-pressed="${n ? "true" : "false"}">
+    <span class="qpc-img"><img src="img/${c.img}.webp" alt="" width="1000" height="667" loading="lazy" decoding="async"><span class="qpc-check">${ICON.tick}</span></span>
+    <span class="qpc-body"><span class="qpc-ic">${cardIc(c.ic || "")}</span><span class="qpc-t"><b>${c.n ? L(c.n[0], c.n[1]) : t(p.name)}</b><small>${c.d ? L(c.d[0], c.d[1]) : t(p.short)}</small>${n ? `<i class="qpc-n">${L(`مضاف: ${fmtNum(n)}`, `Added: ${n}`)}</i>` : ""}</span><span class="qpc-go">${ICON.go}</span></span></button>`; }).join("")}</div>
+  <div class="q-nav qpc-foot">${state.items.length ? `<span class="qpc-chip">${L(`${fmtNum(QUOTE_PRODUCTS.length)} أنواع`, `${QUOTE_PRODUCTS.length} types`)}</span>` : `<span class="qpc-hint">${L("اختر منتجًا للمتابعة", "Choose a product to continue")}</span>`}${state.items.length ? `<button class="btn-wide q-next" type="button" data-action="next">${L("متابعة", "Continue")}</button>` : ""}</div></div>`;
 }
 
 function itemCard(it, i) {
@@ -130,7 +144,7 @@ function itemCard(it, i) {
       <button class="q-ic danger" type="button" data-action="remove" data-id="${it.id}" aria-label="${L("حذف العنصر", "Remove item")}" title="${L("حذف", "Remove")}">${ICON.trash}</button></div></div>
     <div class="q-fields">
       <div class="fld"><label for="${it.id}-p">${L("نوع المنتج", "Product type")}</label>
-        <select class="inp" id="${it.id}-p" data-action="product-select" data-id="${it.id}">${PRODUCTS.map((x) => `<option value="${x.id}" ${x.id === it.productId ? "selected" : ""}>${t(x.name)}</option>`).join("")}</select></div>
+        <select class="inp" id="${it.id}-p" data-action="product-select" data-id="${it.id}">${QUOTE_PRODUCTS.map((x) => `<option value="${x.id}" ${x.id === it.productId ? "selected" : ""}>${t(x.name)}</option>`).join("")}</select></div>
       <div class="fld"><label for="${it.id}-q">${L("الكمية", "Quantity")}</label>
         <div class="q-qty"><button type="button" data-action="qty-dec" data-id="${it.id}" aria-label="${L("تقليل", "Decrease")}">−</button>
         <input class="inp" id="${it.id}-q" data-field="qty" data-id="${it.id}" type="text" inputmode="numeric" value="${esc(it.qty)}" aria-invalid="${e.qty && showErrors ? "true" : "false"}">
@@ -160,19 +174,33 @@ function optRow(o, it) {
     <button class="toggle q-toggle ${on ? "on" : ""}" type="button" role="switch" aria-checked="${on}" aria-label="${t(o.name)}" data-action="opt-toggle" data-id="${it.id}" data-opt="${o.id}"><span class="knob"><svg width="12" height="12"><use href="#power"/></svg></span></button></div>`;
 }
 
+/* Profile system picker: manufacturer first, then the series that fit the chosen opening. Optional. */
+const profBrand = {};
+function profileBlock(it, profiles) {
+  const brands = PROFILE_BRANDS.filter((b) => profiles.some((x) => x.brandId === b.id));
+  const selectedBrand = it.profileId && PROFILE_MAP[it.profileId]?.brandId;
+  const cur = brands.some((b) => b.id === profBrand[it.id]) ? profBrand[it.id] : brands.some((b) => b.id === selectedBrand) ? selectedBrand : brands[0]?.id;
+  const list = profiles.filter((x) => x.brandId === cur);
+  const open = openingsFor(it.productId).length && it.openingId ? t(OPENING_MAP[it.openingId]?.name) : "";
+  return `<div class="q-block q-prof-block"><h3>${L("نظام قطاع الألوميتال", "Aluminum profile system")} <span class="q-opt-tag">${L("اختياري", "Optional")}</span></h3>
+    <button type="button" role="radio" class="q-choice q-prof-auto" aria-checked="${!it.profileId}" data-action="profile" data-id="${it.id}" data-v=""><span class="pt-name">${L("حسب توصية الورشة", "As recommended by the workshop")}</span><small>${L("سيرشّح فريق ROYAL النظام المناسب لمشروعك.", "The ROYAL team will recommend the right system for your project.")}</small></button>
+    <p class="q-prof-lab">${L("أو اختر الشركة المصنّعة:", "Or pick the manufacturer:")}</p>
+    <div class="q-brands" role="tablist" aria-label="${L("الشركة المصنّعة", "Manufacturer")}">${brands.map((b) => `<button type="button" role="tab" class="q-brand" aria-selected="${b.id === cur}" data-action="brand" data-id="${it.id}" data-v="${b.id}">${t(b.name)}</button>`).join("")}</div>
+    <div class="q-choices q-prof-list" role="radiogroup" aria-label="${L("نظام القطاع", "Profile system")}">${list.map((x) => `<button type="button" role="radio" class="q-choice q-prof" aria-checked="${it.profileId === x.id}" data-action="profile" data-id="${it.id}" data-v="${x.id}"><span class="pt-name">${esc(x.name.en)}</span><small>${t(BRAND_MAP[x.brandId].name)}</small><span class="qp-d"><i class="q-sys">${t(SYSTEM_TYPES[x.system])}</i>${x.availability === "tbc" ? `<i>${L("يُؤكَّد توافره من الورشة", "Availability to be confirmed")}</i>` : ""}</span>${x.desc ? `<small>${t(x.desc)}</small>` : ""}</button>`).join("")}</div>
+    <p class="small">${open ? L(`الأنظمة معروضة حسب نوع الفتح المختار (${open}).`, `Systems are filtered by the chosen opening (${open}).`) + " " : ""}${L("توافر كل نظام وسعره يؤكدهما فريق ROYAL قبل التنفيذ.", "ROYAL confirms each system's availability and price before work starts.")}</p></div>`;
+}
+
 function stepSpecs() {
   const it = state.items[state.activeItem] || state.items[0];
   const p = PRODUCT_MAP[it.productId];
-  const profiles = profilesFor(it.productId); const openings = openingsFor(it.productId); const glass = glassFor(it.productId); const opts = optionsFor(it.productId, it.openingId);
+  const profiles = profilesFor(it.productId, it.openingId); const openings = openingsFor(it.productId); const glass = glassFor(it.productId); const opts = optionsFor(it.productId, it.openingId);
   const sameType = state.items.filter((x) => x.productId === it.productId).length > 1;
   const choice = (x, action, cur, badge) => `<button type="button" role="radio" class="q-choice" aria-checked="${cur === x.id}" data-action="${action}" data-id="${it.id}" data-v="${x.id}"><span class="pt-name">${t(x.name)}</span><small>${t(x.desc)}</small>${badge ? `<span class="qp-d"><i>${L("يُؤكَّد من الورشة", "To be confirmed")}</i></span>` : ""}</button>`;
   return `<div class="q-step"><h2 class="q-h">${L("اختار المواصفات", "Choose specifications")}</h2>
   <p class="small">${L("اختار النظام والزجاج والإضافات لكل عنصر.", "Choose the system, glass and extras for each item.")}</p>
   <div class="q-tabs" role="tablist">${state.items.map((x, i) => `<button class="btn-out sm ${i === state.activeItem ? "is-on" : ""}" role="tab" aria-selected="${i === state.activeItem}" type="button" data-action="tab" data-i="${i}">${esc(itemTitle(x, i))}</button>`).join("")}</div>
   ${p.manualOnly ? `<div class="q-note">${L("الشغل المخصص بيتسعّر يدويًا بعد مراجعة تفاصيله. اختار التفضيلات المبدئية وهنتواصل معاك.", "Custom work is priced manually after reviewing details. Pick your preferences and we will contact you.")}</div>` : ""}
-  ${profiles.length ? `<div class="q-block"><h3>${L("نظام قطاع الألوميتال", "Aluminum profile system")}</h3>
-    <div class="q-choices" role="radiogroup" aria-label="${L("نظام القطاع", "Profile system")}">${profiles.map((x) => choice(x, "profile", it.profileId, x.availability === "tbc")).join("")}</div>
-    <p class="small">${L("الأنظمة المعروضة أمثلة قابلة للتعديل، وتوافرها يتأكد من فريق ROYAL.", "Systems shown are configurable examples; availability is confirmed by the ROYAL team.")}</p></div>` : ""}
+  ${profiles.length ? profileBlock(it, profiles) : ""}
   ${openings.length ? `<div class="q-block"><h3>${L("نظام الفتح", "Opening system")}</h3><div class="q-chips" role="radiogroup">${openings.map((x) => `<label class="q-chip"><input type="radio" name="op-${it.id}" data-action="opening" data-id="${it.id}" data-v="${x.id}" ${it.openingId === x.id ? "checked" : ""}><span>${t(x.name)}</span></label>`).join("")}</div></div>` : ""}
   ${glass.length ? `<div class="q-block"><h3>${L("نوع الزجاج", "Glass type")}</h3><div class="q-choices" role="radiogroup">${glass.map((x) => choice(x, "glass", it.glassId, false)).join("")}</div></div>` : ""}
   ${opts.length ? `<div class="q-block"><h3>${L("إضافات", "Additional options")}</h3>${opts.map((o) => optRow(o, it)).join("")}</div>` : ""}
@@ -188,7 +216,7 @@ function breakdownHtml(est, items) {
     return `<div class="q-bd"><h3><span>${esc(itemTitle(it, i))} × ${fmtNum(it.qty)}</span>${l.status === "priced" ? `<strong>${fmtMoney(l.subtotal)}</strong>` : `<span class="qp-d"><i>${L("تسعير يدوي", "Manual quote")}</i></span>`}</h3>
       <p class="q-meta"><span class="num">${esc(it.width)} × ${esc(it.height)}</span> ${L("سم", "cm")}${specText(it) ? ` · ${esc(specText(it))}` : ""}${it.notes ? ` · ${esc(it.notes)}` : ""}</p>
       ${l.status === "priced" ? `<table class="q-table"><tbody>${rows}<tr class="b"><td>${L("سعر القطعة", "Unit price")}</td><td class="amt">${fmtMoney(l.unitPrice)}</td></tr><tr class="b"><td>${L("الإجمالي", "Subtotal")} (× ${fmtNum(it.qty)})</td><td class="amt">${fmtMoney(l.subtotal)}</td></tr></tbody></table>`
-      : `<div class="q-note">${p.manualOnly ? L("هذا النوع بيتسعّر يدويًا.", "This type is priced manually.") : L("أسعار بعض مكونات هذا العنصر غير متاحة بعد.", "Prices for some components of this item are not available yet.")} ${L("ابعت الطلب وفريق ROYAL هيراجع المقاسات ويرد عليك بعرض سعر.", "Submit and the ROYAL team will review the measurements and reply with a quotation.")}</div>`}</div>`;
+      : `<div class="q-note">${p.manualOnly ? L("هذا النوع بيتسعّر يدويًا.", "This type is priced manually.") : l.missing.some((m) => m.key === "profile") ? L(`سعر نظام القطاع (${profileLabel(it.profileId)}) يحتاج تأكيدًا من الورشة.`, `The price of the selected profile system (${profileLabel(it.profileId)}) needs workshop confirmation.`) : L("أسعار بعض مكونات هذا العنصر غير متاحة بعد.", "Prices for some components of this item are not available yet.")} ${L("ابعت الطلب وفريق ROYAL هيراجع المقاسات ويرد عليك بعرض سعر.", "Submit and the ROYAL team will review the measurements and reply with a quotation.")}</div>`}</div>`;
   }).join("");
 }
 
@@ -272,7 +300,6 @@ function renderSummary() {
   $sum.innerHTML = `<h3><span class="q-sum-t"><span class="q-sum-ic">${ICON.bag}</span>${L("ملخص الطلب", "Quotation summary")}</span><span class="cnt">${fmtNum(state.items.length)} ${L("عنصر", "items")}</span></h3>
     ${state.items.length ? `<ul class="q-sum-items">${rows}</ul>` : `<p class="q-sum-empty">${L("لم تضف أي منتج بعد.", "No products added yet.")}</p>`}
     ${state.items.length && state.step >= 1 && state.step <= 4 ? `<button class="q-sum-add" type="button" data-action="summary-add">${ICON.plus}${L("إضافة منتج آخر", "Add another product")}</button>` : ""}
-    ${est.isSample && state.items.length ? `<p class="q-sample">${L("بيانات أسعار تجريبية", "Sample pricing data")}</p>` : ""}
     <div class="q-sum-total"><span>${L("الإجمالي التقديري", "Estimated total")}</span><strong>${totalTxt}</strong></div>
     <p class="q-sum-note">${disclaimer()}</p>`;
   document.getElementById("q-bar-title").textContent = `${L("ملخص الطلب", "Summary")} (${fmtNum(state.items.length)})`;
@@ -306,7 +333,7 @@ async function submit() {
   submitting = true; render();
   const c = { ...state.customer, mobile: normalizeEgMobile(state.customer.mobile), whatsapp: state.customer.whatsapp.trim() ? normalizeEgMobile(state.customer.whatsapp) : "" };
   let ref = newReference();
-  const items = toEngineItems().map((x, i) => ({ ...x, notes: state.items[i].notes }));
+  const items = toEngineItems().map((x, i) => ({ ...x, notes: state.items[i].notes, profileName: profileLabel(x.profileId) || null }));
   const est = estimate();
   const payload = {
     ref, createdAt: new Date().toISOString(), source: "website-calculator", status: "pending-workshop-confirmation", lang: getLang(),
@@ -339,7 +366,8 @@ function onClick(e) {
     case "remove": removeItem(id); save(); if (!state.items.length) go(0); else render(); toast(L("تم حذف العنصر", "Item removed")); break;
     case "qty-inc": case "qty-dec": { const q = Math.min(100, Math.max(1, (parseInt(normalizeDigits(it.qty), 10) || 1) + (a === "qty-inc" ? 1 : -1))); it.qty = q; save(); render(); document.getElementById(`${it.id}-q`)?.focus(); break; }
     case "tab": state.activeItem = Number(b.dataset.i); save(); render(); break;
-    case "profile": it.profileId = b.dataset.v; save(); render(); break;
+    case "profile": it.profileId = b.dataset.v || null; save(); render(); break;
+    case "brand": profBrand[it.id] = b.dataset.v; render(); break;
     case "glass": it.glassId = b.dataset.v; save(); render(); break;
     case "opt-toggle": { const k = b.dataset.opt; if (it.options[k]) delete it.options[k]; else it.options[k] = 1; save(); render(); document.querySelector(`[data-action="opt-toggle"][data-opt="${k}"]`)?.focus(); break; }
     case "installation": state.installation = !state.installation; save(); render(); document.querySelector('[data-action="installation"]')?.focus(); break;
@@ -402,13 +430,16 @@ function onFocusOut(e) {
 export function init() {
   $main = document.getElementById("q-step"); $steps = document.getElementById("q-steps"); $sum = document.getElementById("q-sum");
   load();
+  const legacy = (it) => { const m = LEGACY_PRODUCTS[it.productId]; if (!m) return; changeProduct(it, m.productId); it.openingId = m.openingId; sanitizeItem(it); };
+  state.items.forEach(legacy);
 
-  const pid = new URLSearchParams(location.search).get("product");
+  let pid = new URLSearchParams(location.search).get("product");
+  const lg = LEGACY_PRODUCTS[pid]; if (lg) pid = lg.productId;
   if (pid && PRODUCT_MAP[pid]) {
     // Items the visitor never filled in (no size / notes) are leftovers from an earlier pick: replace them,
     // so choosing "kitchen" after "door" shows only the kitchen. Items with real input are kept.
     state.items = state.items.filter((i) => i.width || i.height || i.notes);
-    if (!state.items.some((i) => i.productId === pid)) addItem(pid);
+    if (!state.items.some((i) => i.productId === pid)) { const it = addItem(pid); if (lg) { it.openingId = lg.openingId; sanitizeItem(it); } }
     state.activeItem = Math.max(0, state.items.findIndex((i) => i.productId === pid));
     state.step = 1; history.replaceState(null, "", location.pathname);
   }

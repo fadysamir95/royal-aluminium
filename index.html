@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{if(localStorage.getItem("royal-lang")==="en"){var d=document.documentElement;d.lang="en";d.dir="ltr"}}catch(e){}</script>
+<script>try{if(sessionStorage.getItem("royal-pre"))document.documentElement.classList.add("no-pre")}catch(e){}</script>
 <title data-en="ROYAL | Aluminum Works, Trading &amp; System - Cairo">رويال لأعمال الألومونيوم | ROYAL - ألوميتال في القاهرة</title>
 <meta name="description" content="رويال لأعمال الألومونيوم في القاهرة: شبابيك وأبواب ومطابخ وقواطع وواجهات ألوميتال. احسب تكلفة شغلك أونلاين واطلب معاينة." data-en-content="ROYAL Aluminum Works in Cairo: aluminum windows, doors, kitchens, partitions and facades. Calculate your project cost online and request a site visit.">
 <meta property="og:type" content="website">
@@ -54,10 +55,11 @@
   <a class="logo" href="#top" aria-label="ROYAL | Aluminum Works, Trading &amp; System - رويال لأعمال الألومونيوم"><img src="img/logo-mark.webp" width="422" height="447" alt="ROYAL"></a>
   <nav class="menu" aria-label="القائمة الرئيسية" data-en-aria-label="Main">
     <a class="menu-link" href="#top" aria-current="page" data-en="Home">الرئيسية</a>
-    <button class="menu-link has-mega" type="button" aria-expanded="false" aria-controls="mega"><span data-en="Products &amp; Systems">منتجاتنا</span> <svg class="ic"><use href="#chev"/></svg></button>
-    <a class="menu-link" href="quote.html" data-en="Cost calculator">احسب تكلفة شغلك</a>
+    <button class="menu-link has-mega" type="button" aria-expanded="false" aria-controls="mega"><span data-en="Products">منتجاتنا</span> <svg class="ic"><use href="#chev"/></svg></button>
     <a class="menu-link" href="#projects" data-en="Our work">أعمالنا</a>
-    <a class="menu-link" href="#about" data-en="About us">من نحن</a>
+    <a class="menu-link" href="#solutions" data-en="Our solutions">حلولنا</a>
+    <a class="menu-link" href="about.html" data-en="About us">من نحن</a>
+    <a class="menu-link" href="quote.html" data-en="Cost calculator">احسب تكلفة شغلك</a>
   </nav>
   <div class="extra">
     <button class="btn-contact" type="button" data-open="contact"><span data-en="Contact us">تواصل معانا</span> <svg class="ic"><use href="#arrow"/></svg></button>
@@ -121,11 +123,12 @@
     <button class="mm-close" type="button" aria-label="إغلاق القائمة" data-en-aria-label="Close menu"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 4l16 16M20 4 4 20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
     <nav class="mm-content" aria-label="الموبايل" data-en-aria-label="Mobile">
       <a class="mm-btn" href="#top" data-en="Home">الرئيسية</a>
-      <button class="mm-btn mm-acc" type="button" aria-expanded="false" aria-controls="mm-products"><span data-en="Products &amp; Systems">منتجاتنا</span><svg class="mi mi-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <button class="mm-btn mm-acc" type="button" aria-expanded="false" aria-controls="mm-products"><span data-en="Products">منتجاتنا</span><svg class="mi mi-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
       <div class="mm-sub" id="mm-products" data-mm-sub hidden></div>
-      <a class="mm-btn" href="quote.html" data-en="Cost calculator">احسب تكلفة شغلك</a>
       <a class="mm-btn" href="#projects" data-en="Our work">أعمالنا</a>
-      <a class="mm-btn" href="#about" data-en="About us">من نحن</a>
+      <a class="mm-btn" href="#solutions" data-en="Our solutions">حلولنا</a>
+      <a class="mm-btn" href="about.html" data-en="About us">من نحن</a>
+      <a class="mm-btn" href="quote.html" data-en="Cost calculator">احسب تكلفة شغلك</a>
       <button class="mm-btn lang-btn-m" type="button" lang="en">English</button>
       <button class="mm-bottom" type="button" data-open="contact"><span data-en="Contact us">تواصل معانا</span><svg viewBox="0 0 41 41" width="40" height="40" fill="none"><rect x="2.5" y="2.5" width="36" height="36" rx="18" stroke="#fff"/><path d="M15 26 26 15M17 15h9v9" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/></svg></button>
     </nav>
@@ -233,12 +236,12 @@
     </div>
   </section>
 
-  <!-- 4. About + zones -->
-  <section class="ab" id="about">
+  <!-- 4. Solutions: interactive villa -->
+  <section class="ab" id="solutions" aria-label="حلولنا" data-en-aria-label="Our solutions">
     <div class="ab-head">
-      <p class="small ab-eyebrow" data-en="About us">من نحن</p>
-      <h2 class="primary" data-en="Aluminum, done carefully">ألوميتال بدقة ومسؤولية</h2>
-      <p class="secondary" data-en="ROYAL | Aluminum Works, Trading &amp; System is an aluminum workshop in Cairo. We take exact measurements, explain specifications and prices clearly, and install with trained technicians.">رويال لأعمال الألومونيوم ورشة وتجارة ونظم ألوميتال في القاهرة. بناخد المقاسات بدقة، وبنشرح المواصفات والأسعار بوضوح، وبنركّب بفنيين متخصصين.</p>
+      <p class="small ab-eyebrow" data-en="Our solutions">حلولنا</p>
+      <h2 class="primary" data-en="Aluminum for every part of the building">ألوميتال لكل جزء في المبنى</h2>
+      <p class="secondary" data-en="Choose a product to see where it goes in the building, and the difference between sliding and hinged windows, doors, partitions and facades.">اختر منتجًا لتعرف مكانه في المبنى، والفرق بين الشباك الجرار والمفصلي والأبواب والقواطع والواجهات.</p>
     </div>
     <div class="ab-stage">
       <div class="ab-scene">
@@ -370,7 +373,7 @@
       </div>
     </div>
     <div class="ftr-cols">
-      <nav aria-labelledby="fc-products"><p class="col-t" id="fc-products" data-en="Products &amp; Systems">منتجاتنا</p><ul>
+      <nav aria-labelledby="fc-products"><p class="col-t" id="fc-products" data-en="Products">منتجاتنا</p><ul>
         <li><a href="quote.html?product=window"><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M12 4v16M4 12h16"/></svg><span data-en="Aluminum windows">شبابيك ألوميتال</span></a></li>
         <li><a href="quote.html?product=door"><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="1.5"/><path d="M14.5 12h.01"/></svg><span data-en="Aluminum doors">أبواب ألوميتال</span></a></li>
         <li><a href="quote.html?product=kitchen"><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h18M12 3v18"/></svg><span data-en="Aluminum kitchens">مطابخ ألوميتال</span></a></li>
@@ -379,10 +382,10 @@
       </ul></nav>
       <nav aria-labelledby="fc-links"><p class="col-t" id="fc-links" data-en="Quick links">روابط سريعة</p><ul>
         <li><a href="#top"><svg class="fi chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><span data-en="Home">الرئيسية</span></a></li>
-        <li><a href="#highlights"><svg class="fi chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><span data-en="Products &amp; Systems">منتجاتنا</span></a></li>
+        <li><a href="#highlights"><svg class="fi chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><span data-en="Products">منتجاتنا</span></a></li>
         <li><a href="quote.html"><svg class="fi chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><span data-en="Cost calculator">احسب تكلفة شغلك</span></a></li>
         <li><a href="#projects"><svg class="fi chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><span data-en="Our work">أعمالنا</span></a></li>
-        <li><a href="#about"><svg class="fi chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><span data-en="About us">من نحن</span></a></li>
+        <li><a href="about.html"><svg class="fi chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><span data-en="About us">من نحن</span></a></li>
       </ul></nav>
       <div><p class="col-t" data-en="Location">الموقع</p><ul>
         <li class="ftr-static"><svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-en="Cairo, Egypt">القاهرة، مصر</span></li>

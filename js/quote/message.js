@@ -1,5 +1,5 @@
 // Builds the structured Arabic WhatsApp / text message for a quotation request. Pure function.
-import { PRODUCT_MAP, PROFILE_MAP, OPENING_MAP, GLASS_MAP, OPTION_MAP } from '../config/catalog.js';
+import { PRODUCT_MAP, OPENING_MAP, GLASS_MAP, OPTION_MAP, profilesFor, profileLabel } from '../config/catalog.js';
 import { SITE } from '../config/site.js';
 
 const money = (n) => `${new Intl.NumberFormat('ar-EG', { maximumFractionDigits: 0 }).format(n)} جنيه`;
@@ -18,7 +18,7 @@ export function buildMessage({ ref, customer, items, estimate }) {
     const l = estimate.lines[i];
     lines.push(`${i + 1}) ${p.name.ar} — الكمية: ${it.qty} — العرض ${num(it.width)} × الارتفاع ${num(it.height)} سم`);
     const spec = [
-      it.profileId && PROFILE_MAP[it.profileId]?.name.ar,
+      profilesFor(it.productId, it.openingId).length ? `القطاع: ${it.profileId ? profileLabel(it.profileId) : 'حسب توصية الورشة'}` : null,
       it.openingId && `فتح: ${OPENING_MAP[it.openingId]?.name.ar}`,
       it.glassId && GLASS_MAP[it.glassId]?.name.ar,
       ...Object.entries(it.options || {}).filter(([, v]) => v).map(([k, v]) => OPTION_MAP[k].name.ar + (v > 1 ? ` (${v})` : '')),

@@ -6,6 +6,10 @@ import * as catalog from '../js/config/catalog.js';
 
 const cat = { PRODUCT_MAP: catalog.PRODUCT_MAP };
 const item = (o) => ({ id: 'i', qty: 1, options: {}, ...o });
+// Test-only fixture: the shipped config has NO approved profile prices, so engine behaviour for configured
+// profiles is exercised with explicit multipliers here.
+const PF = structuredClone(PRICING);
+PF.profiles = { 'series-a': { method: 'multiplier', value: 1 }, 'series-b': { method: 'multiplier', value: 1.15 }, 'series-c': { method: 'multiplier', value: 1.35 } };
 
 test('geometry', () => {
   const g = geometry(120, 150);
@@ -31,7 +35,7 @@ test('full window line with spec, installation and transport', () => {
   const q = calculateQuotation([
     item({ productId: 'window', qty: 2, width: 120, height: 150, profileId: 'series-b', openingId: 'sliding', glassId: 'double',
       options: { handle: 2, 'special-color': true } }),
-  ], PRICING, cat, { installation: true });
+  ], PF, cat, { installation: true });
   // base 3240 *1.15 = 3726 ; +270 +1350 +300 +298.08 = 5944.08 -> 5944 ; x2
   assert.equal(q.lines[0].unitPrice, 5944);
   assert.equal(q.lines[0].subtotal, 11888);
@@ -45,7 +49,7 @@ test('minimum area, installation minimum, kitchen linear', () => {
   const q = calculateQuotation([
     item({ productId: 'door', width: 50, height: 150, profileId: 'series-a' }),
     item({ id: 'k', productId: 'kitchen', width: 300, height: 90, profileId: 'series-a' }),
-  ], PRICING, cat, { installation: true });
+  ], PF, cat, { installation: true });
   assert.equal(q.lines[0].unitPrice, 3300);
   assert.equal(q.lines[1].unitPrice, 16500);
   // area = .75 + 2.7 = 3.45 m2 *250 = 862.5 -> 863 (>= min 500)
@@ -67,4 +71,29 @@ test('invalid dimensions are rejected', () => {
   assert.equal(q.lines[0].status, 'invalid');
   assert.deepEqual(q.lines[0].invalid, ['width']);
   assert.equal(calculateQuotation([], PRICING, cat).status, 'empty');
+});
+
+test('a profile system without an approved price needs workshop confirmation (no guessed price)', () => {
+  const q = calculateQuotation([item({ productId: 'window', width: 100, height: 100, profileId: 'alumil-m9400', openingId: 'hinged', glassId: 'single' })], PRICING, cat);
+  assert.equal(q.lines[0].status, 'manual');
+  assert.equal(q.lines[0].missing[0].key, 'profile');
+  assert.equal(q.total, null);
+  // no system chosen ("as recommended by the workshop"): priced from the base config as before
+  const q2 = calculateQuotation([item({ productId: 'window', width: 100, height: 100, profileId: null, openingId: 'hinged', glassId: 'single' })], PRICING, cat);
+  assert.equal(q2.lines[0].status, 'priced');
+  // once an approved price exists it is applied
+  const p3 = structuredClone(PRICING); p3.profiles['alumil-m9400'] = { method: 'multiplier', value: 1.1 };
+  const q3 = calculateQuotation([item({ productId: 'window', width: 100, height: 100, profileId: 'alumil-m9400', openingId: 'hinged', glassId: 'single' })], p3, cat);
+  assert.equal(q3.lines[0].status, 'priced');
+  assert.ok(q3.lines[0].unitPrice > q2.lines[0].unitPrice);
+});
+
+test('profile systems are filtered by product and opening', () => {
+  const ids = (p, o) => catalog.profilesFor(p, o).map((x) => x.id);
+  assert.ok(ids('window', 'sliding').includes('ps-6600'));
+  assert.ok(!ids('window', 'sliding').includes('ps-4800'));
+  assert.ok(ids('window', 'hinged').includes('ps-4800'));
+  assert.ok(ids('window', 'hinged').includes('alumil-m9650-alutherm'));
+  assert.deepEqual(ids('kitchen'), []);
+  assert.deepEqual(ids('facade'), []);
 });

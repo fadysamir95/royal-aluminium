@@ -1,5 +1,5 @@
 // Form state for the quotation wizard (no DOM). Persisted in localStorage so users never lose input.
-import { PRODUCT_MAP, profilesFor, openingsFor, glassFor, optionsFor } from '../config/catalog.js';
+import { PRODUCT_MAP, PROFILE_MAP, profilesFor, openingsFor, glassFor, optionsFor } from '../config/catalog.js';
 import { parseDecimal } from '../validation.js';
 
 const KEY = 'royal-quote-draft-v1';
@@ -19,7 +19,7 @@ const uid = () => `it${Date.now().toString(36)}${(seq++).toString(36)}`;
 export function defaultsFor(productId) {
   const p = PRODUCT_MAP[productId];
   return {
-    profileId: profilesFor(productId)[0]?.id ?? null,
+    profileId: null, // optional: null = "as recommended by the workshop"
     openingId: openingsFor(productId)[0]?.id ?? null,
     glassId: glassFor(productId)[0]?.id ?? null,
     options: {},
@@ -54,6 +54,7 @@ export function changeProduct(item, productId) {
 
 /** Keeps spec choices valid when opening system changes (e.g. options not valid for that opening). */
 export function sanitizeItem(item) {
+  if (item.profileId && !profilesFor(item.productId, item.openingId).some((x) => x.id === item.profileId)) item.profileId = null;
   const allowed = new Set(optionsFor(item.productId, item.openingId).map((o) => o.id));
   for (const k of Object.keys(item.options)) if (!allowed.has(k)) delete item.options[k];
 }
@@ -77,7 +78,7 @@ export function load() {
   try {
     const d = JSON.parse(localStorage.getItem(KEY) || 'null');
     if (!d || !Array.isArray(d.items)) return;
-    state.items = d.items.filter((i) => PRODUCT_MAP[i.productId]);
+    state.items = d.items.filter((i) => PRODUCT_MAP[i.productId]).map((i) => (i.profileId && !PROFILE_MAP[i.profileId] ? { ...i, profileId: null } : i));
     state.activeItem = d.activeItem || 0;
     state.installation = !!d.installation;
     state.customer = { ...state.customer, ...d.customer };

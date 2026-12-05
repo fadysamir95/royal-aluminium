@@ -20,7 +20,7 @@ for (const f of site) {
 // 2. exact coordinates / maps URL
 const siteJs = fs.readFileSync(path.join(root, "js/config/site.js"), "utf8");
 if (!siteJs.includes("30.1094970703125") || !siteJs.includes("31.30357551574707")) fail.push("exact coordinates missing in js/config/site.js");
-for (const page of ["index.html", "quote.html"]) {
+for (const page of ["index.html", "quote.html", "about.html"]) {
   const s = fs.readFileSync(path.join(root, page), "utf8");
   if (!s.includes("https://www.google.com/maps?q=30.1094970703125,31.30357551574707&amp;z=17&amp;hl=en")) fail.push(`${page}: Google Maps URL missing`);
 }

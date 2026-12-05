@@ -15,18 +15,21 @@ import { PRODUCTS, PRODUCT_MAP, OPENING_MAP } from "./config/catalog.js";
   gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
   var smoother = null;
 
-  /* ---------- Preloader: 7s minimum, then opacity 0 over .8s (power2.out) ---------- */
-  var PRE_MIN = 7000, HOLD = 8000; // hero intro waits for the 8s first-load hold, like the reference
+  /* ---------- Preloader: short intro, only on the first visit of a session (refresh / coming back skips it) ---------- */
+  var seen = false; try { seen = !!sessionStorage.getItem("royal-pre"); } catch (e) {}
+  var PRE_MIN = 2800, HOLD = seen ? 150 : 3200; // hero intro starts right after the preloader fades
   var pre = $(".preloader");
   function preloaderDone() {
     html.classList.remove("no-scroll");
     window.__PRELOADER_DONE__ = true;
     window.dispatchEvent(new Event("preloader:done"));
   }
-  if (!pre || reduce) { if (pre) pre.remove(); preloaderDone(); }
+  if (!pre || reduce || seen) { if (pre) pre.remove(); preloaderDone(); }
   else {
+    try { sessionStorage.setItem("royal-pre", "1"); } catch (e) {}
     var dim = $(".pre-dim", pre), on = $(".pre-on", pre);
     var tl = gsap.timeline();
+    tl.timeScale(2.6); // original 5.65s sequence -> ~2.2s
     // a dim light sweeps across the wordmark (0.5s → 3.6s), peaking at ~35% brightness around 2.2s
     tl.set(dim, { opacity: 0 })
       .to(dim, { opacity: .24, duration: 1.1, ease: "sine.in" }, .5)
@@ -280,6 +283,19 @@ import { PRODUCTS, PRODUCT_MAP, OPENING_MAP } from "./config/catalog.js";
     if (!on && y > 40) h.classList.add("is-scrolled"); else if (on && y < 4) h.classList.remove("is-scrolled");
   };
   window.addEventListener("scroll", hdrScrolled, { passive: true }); hdrScrolled();
+
+  /* ---------- Home: highlight the nav link of the section in view (Home / Our solutions / Our work) ---------- */
+  (function () {
+    var proj = $("#projects"), sol = $("#solutions"), lh = $('.menu-link[href="#top"]'), lp = $('.menu-link[href="#projects"]'), ls = $('.menu-link[href="#solutions"]');
+    if (!proj || !sol || !lh || !lp || !ls) return;
+    var links = { h: lh, p: lp, s: ls };
+    function set(n) { Object.keys(links).forEach(function (k) { if (k === n) links[k].setAttribute("aria-current", "page"); else links[k].removeAttribute("aria-current"); }); }
+    set("h");
+    function spy(el, key, before) {
+      ScrollTrigger.create({ trigger: el, start: "top 45%", end: "bottom 45%", onToggle: function (st) { set(st.isActive ? key : st.direction < 0 ? before : ""); } });
+    }
+    spy(proj, "p", "h"); spy(sol, "s", "p");
+  })();
   var hdr = $("#hdr"), megaBtn = $(".has-mega"), mega = $("#mega"), backdrop = $(".mega-backdrop"), megaOpen = false;
   var QUOTE = "quote.html";
   // Mega menu content. Items: [label ar, label en, product id (catalog.js), art (img/p-*.svg), short ar, short en]
