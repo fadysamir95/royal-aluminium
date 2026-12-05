@@ -171,7 +171,7 @@ function optRow(o, it) {
   return `<div class="q-opt ${on ? "on" : ""}"><span class="q-opt-t">${t(o.name)}<small>${t(o.desc)}</small></span>
     ${o.input === "qty" && on ? `<div class="q-qty sm"><button type="button" data-action="opt-dec" data-id="${it.id}" data-opt="${o.id}" aria-label="${L("تقليل", "Decrease")}">−</button>
     <input class="inp" data-field="opt-qty" data-id="${it.id}" data-opt="${o.id}" inputmode="numeric" value="${v}" aria-label="${t(o.name)}"><button type="button" data-action="opt-inc" data-id="${it.id}" data-opt="${o.id}" aria-label="${L("زيادة", "Increase")}">+</button></div>` : ""}
-    <button class="toggle q-toggle ${on ? "on" : ""}" type="button" role="switch" aria-checked="${on}" aria-label="${t(o.name)}" data-action="opt-toggle" data-id="${it.id}" data-opt="${o.id}"><span class="knob"><svg width="12" height="12"><use href="#power"/></svg></span></button></div>`;
+    <button class="toggle q-toggle ${on ? "on" : ""}" type="button" role="switch" aria-checked="${on}" aria-label="${t(o.name)}" data-action="opt-toggle" data-id="${it.id}" data-opt="${o.id}"><span class="knob"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button></div>`;
 }
 
 /* Profile system picker: manufacturer first, then the series that fit the chosen opening. Optional. */
@@ -227,7 +227,7 @@ function totalsHtml(est) {
     <div class="r t"><span>${L("الإجمالي التقديري", "Estimated total")}</span>${est.status === "priced" ? `<strong>${fmtMoney(est.total)}</strong>` : `<span>${L("بعد التسعير اليدوي", "After manual quote")}</span>`}</div></div>`;
 }
 
-const sampleBanner = (est) => (est.isSample ? `<div class="q-note sample">${L("⚠ الأسعار المعروضة بيانات تجريبية لتجربة الحاسبة فقط، وليست أسعار ROYAL الفعلية ولا عرض سعر رسمي.", "⚠ Prices shown are sample data to demonstrate the calculator only. They are NOT ROYAL prices or an official quotation.")}</div>` : "");
+const sampleBanner = () => "";
 
 function stepEstimate() {
   const est = estimate();
@@ -238,7 +238,7 @@ function stepEstimate() {
   ${est.status === "manual" ? `<div class="q-note">${L("بعض العناصر محتاجة تسعير يدوي. ابعت المقاسات وهنرد عليك بعرض سعر من الورشة.", "Some items need a manual quotation. Submit your measurements and the workshop will reply with a quote.")}</div>` : ""}
   ${breakdownHtml(est, state.items)}
   ${inst ? `<div class="q-opt ${state.installation ? "on" : ""}"><span class="q-opt-t">${L("إضافة خدمة التركيب", "Include installation")}<small>${L("التركيب بفنيين من رويال.", "Installation by ROYAL technicians.")}</small></span>
-    <button class="toggle q-toggle ${state.installation ? "on" : ""}" type="button" role="switch" aria-checked="${state.installation}" aria-label="${L("إضافة خدمة التركيب", "Include installation")}" data-action="installation"><span class="knob"><svg width="12" height="12"><use href="#power"/></svg></span></button></div>` : ""}
+    <button class="toggle q-toggle ${state.installation ? "on" : ""}" type="button" role="switch" aria-checked="${state.installation}" aria-label="${L("إضافة خدمة التركيب", "Include installation")}" data-action="installation"><span class="knob"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button></div>` : ""}
   ${totalsHtml(est)}
   <p class="q-disc">${disclaimer()}</p>
   ${navRow(true, L("التالي: بياناتك", "Next: Your details"))}</div>`;

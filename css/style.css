@@ -1227,3 +1227,28 @@ html[dir=rtl] .qpc-go svg{transform:scaleX(-1)}
 .qpc-t b{font-size:1.0625rem}
 .qpc-ic,.qpc-go{width:2.25rem;height:2.25rem}
 .no-pre .preloader{display:none}
+
+/* ---------- Hero readability: soft gradient veil on the content side (image untouched), stronger type + buttons ---------- */
+.slide::before{background:linear-gradient(90deg,rgba(245,248,252,.95) 0,rgba(245,248,252,.9) 22%,rgba(245,248,252,.62) 42%,rgba(245,248,252,.22) 62%,rgba(245,248,252,0) 82%)}
+@media (max-width:768px){.slide::before{background:linear-gradient(0deg,rgba(245,248,252,.96) 0,rgba(245,248,252,.9) 38%,rgba(245,248,252,.5) 62%,rgba(245,248,252,0) 88%)}}
+.slide-content h1,.slide-content .h1{color:#102b55;font-weight:600}
+[dir=rtl] .slide-content h1,[dir=rtl] .slide-content .h1{font-weight:700}
+.slide-content .accent{color:#0c9baa}
+.slide-content .hero-eyebrow{color:#102b55;font-weight:700}
+.slide-content p:not(.hero-eyebrow){color:#26364f;font-weight:500}
+[dir=rtl] .slide-content p:not(.hero-eyebrow){font-weight:600}
+.hero-cta .btn-contact{background:#091d3b;color:#fff;box-shadow:0 10px 26px rgba(9,29,59,.3)}
+.hero-cta .btn-contact:hover{background:#102b55}
+.hero-cta .btn-out{background:#fff;border-color:#102b55;color:#102b55;font-weight:600;box-shadow:0 6px 18px rgba(9,29,59,.1)}
+.hero-trust li{color:#102b55;font-weight:600}
+.hero-trust li+li{border-inline-start-color:rgba(16,43,85,.25)}
+.hero-trust .ic{color:#0c9baa}
+.slide-content h1,.slide-content .h1{text-wrap:balance}
+
+/* ---------- Option switch (add-ons / installation): clear on/off track with a check on the knob ---------- */
+.q-toggle{position:relative;width:2.75rem;height:1.5rem;padding:0;border:0;border-radius:2rem;background:#c9d2de;cursor:pointer;transition:background-color .25s}
+.q-toggle .knob{position:absolute;top:.1875rem;inset-inline-start:.1875rem;display:grid;place-items:center;width:1.125rem;height:1.125rem;border-radius:50%;background:#fff;color:transparent;box-shadow:0 1px 4px rgba(9,29,59,.3);transition:inset-inline-start .25s cubic-bezier(.22,.61,.36,1),color .2s}
+.q-toggle.on{background:var(--teal)}
+.q-toggle.on .knob{inset-inline-start:calc(100% - 1.3125rem);color:var(--teal)}
+.q-toggle:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.q-toggle,.q-toggle .knob{transition:none}}

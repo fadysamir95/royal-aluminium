@@ -37,10 +37,10 @@ export const PRODUCTS = [
   },
   {
     id: 'sliding', slug: 'sliding-windows', art: 'sliding',
-    name: { ar: 'شباك سحب', en: 'Sliding Window' },
+    name: { ar: 'شباك جرار', en: 'Sliding Window' },
     short: { ar: 'سحب سلس يوفر مساحة', en: 'Smooth sliding that saves space' },
     desc: {
-      ar: 'شبابيك سحب بحركة سلسة، مناسبة للمساحات الضيقة والإطلالات الواسعة.',
+      ar: 'شبابيك جرار بحركة سلسة، مناسبة للمساحات الضيقة والإطلالات الواسعة.',
       en: 'Smooth sliding windows, ideal for tight spaces and wide views.',
     },
     availability: 'tbc',
@@ -174,7 +174,7 @@ export const PROFILES = [
 
 export const OPENINGS = [
   { id: 'fixed', name: { ar: 'ثابت', en: 'Fixed' } },
-  { id: 'sliding', name: { ar: 'سحب', en: 'Sliding' } },
+  { id: 'sliding', name: { ar: 'جرار', en: 'Sliding' } },
   { id: 'hinged', name: { ar: 'مفصلي (فتح)', en: 'Hinged' } },
   { id: 'folding', name: { ar: 'مطوي (أكورديون)', en: 'Folding' } },
 ];

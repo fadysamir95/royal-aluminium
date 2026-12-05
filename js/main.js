@@ -302,7 +302,7 @@ import { PRODUCTS, PRODUCT_MAP, OPENING_MAP } from "./config/catalog.js";
   var cats = [
     { n: ["الشبابيك", "Windows"], sub: ["اختر نوع الشباك المناسب لمساحتك", "Pick the window type that suits your space"], feat: "window", items: [
       ["شباك ألوميتال", "Aluminum window", "window", "window", "شبابيك بتصميمات عصرية وعزل ممتاز", "Modern windows with great insulation"],
-      ["شباك سحب", "Sliding window", "sliding", "sliding", "يوفر مساحة ويناسب الأسطح العريضة", "Saves space, suits wide openings"],
+      ["شباك جرار", "Sliding window", "sliding", "sliding", "يوفر مساحة ويناسب الأسطح العريضة", "Saves space, suits wide openings"],
       ["شباك مفصلي", "Hinged window", "hinged", "hinged", "فتح كامل وتهوية ممتازة", "Full opening and great ventilation"]] },
     { n: ["الأبواب", "Doors"], sub: ["أبواب للمداخل والبلكونات والغرف", "Doors for entrances, balconies and rooms"], feat: "door", items: [["باب ألوميتال", "Aluminum door", "door", "door"]] },
     { n: ["المطابخ", "Kitchens"], sub: ["مطابخ عملية بتشطيبات متينة", "Practical kitchens with durable finishes"], feat: "kitchen", items: [["مطبخ ألوميتال", "Aluminum kitchen", "kitchen", "kitchen"]] },
