@@ -14,11 +14,39 @@ function save(kind, payload) {
   } catch { /* storage unavailable */ }
 }
 
+/** Email the request to the workshop through Formgong (success only when the server answers success: true). */
+async function sendFormgong(payload, text) {
+  const { endpoint, accessKey } = SITE.api.formgong;
+  const c = payload.customer;
+  const fd = new FormData();
+  fd.append('access_key', accessKey);
+  fd.append('subject', `طلب عرض سعر ${payload.ref} - ${c.name}`);
+  fd.append('name', c.name);
+  fd.append('mobile', c.mobile);
+  if (c.whatsapp) fd.append('whatsapp', c.whatsapp);
+  fd.append('area', c.area || '');
+  fd.append('reference', payload.ref);
+  // The estimate inside the text is for reference only: the workshop confirms the final price.
+  fd.append('message', text);
+  fd.append('request_json', JSON.stringify(payload));
+  try {
+    const res = await fetch(endpoint, { method: 'POST', headers: { Accept: 'application/json' }, body: fd });
+    const data = await res.json().catch(() => null);
+    return data && data.success === true ? { delivered: true } : { delivered: false, error: `Formgong HTTP ${res.status}` };
+  } catch (e) {
+    return { delivered: false, error: String(e) };
+  }
+}
+
 /** @returns {Promise<{delivered: boolean, ref?: string, error?: string}>} */
-export async function deliver(kind, payload) {
+export async function deliver(kind, payload, text = '') {
   save(kind, payload);
   const url = SITE.api[`${kind}Endpoint`];
-  if (!url) return { delivered: false };
+  if (!url) {
+    const fg = SITE.api.formgong;
+    if (kind === 'quotation' && fg && fg.accessKey) return sendFormgong(payload, text);
+    return { delivered: false };
+  }
   try {
     const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
     if (!res.ok) return { delivered: false, error: `HTTP ${res.status}` };

@@ -27,6 +27,7 @@ const ICON = {
   copy: svg('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>'),
   trash: svg('<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>'),
   check: svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 30),
+  tick: svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 18),
   arrow: '<svg class="ic" aria-hidden="true"><use href="#arrow"/></svg>',
 };
 const productImg = (p) => `<img src="img/p-${p.art}.svg" alt="" width="300" height="300" loading="lazy">`;
@@ -242,7 +243,7 @@ function stepDone() {
   ${s.delivered
     ? `<p class="secondary">${L("فريق ROYAL هيراجع المقاسات والمواصفات ويتواصل معاك لتأكيد السعر النهائي وتحديد معاينة.", "The ROYAL team will review the measurements and specifications and contact you to confirm the final price and schedule a site visit.")}</p>`
     : `<div class="q-note">${L('الطلب اتحفظ على جهازك لكنه لم يصل للفريق بعد. اضغط "إرسال عبر واتساب" علشان يوصلنا، أو انسخ نص الطلب وابعته.', 'The request is saved on this device but has not reached the team yet. Press "Send via WhatsApp" to deliver it, or copy the text and send it.')}
-      ${!wa && !SITE.api.quotationEndpoint ? `<br><span class="muted">${L("(ملاحظة للإدارة: رقم الواتساب أو الـAPI لم يُضبط بعد في js/config/site.js)", "(Admin note: WhatsApp number / API not configured yet in js/config/site.js)")}</span>` : ""}</div>`}
+      ${!wa && !SITE.api.quotationEndpoint && !SITE.api.formgong.accessKey ? `<br><span class="muted">${L("(ملاحظة للإدارة: رقم الواتساب أو مفتاح Formgong لم يُضبط بعد في js/config/site.js)", "(Admin note: WhatsApp number / Formgong key not configured yet in js/config/site.js)")}</span>` : ""}</div>`}
   <div class="q-actions">
     <a class="btn-wide q-wa" ${wa ? `href="${wa}" target="_blank" rel="noopener"` : `aria-disabled="true" title="${L("رقم الواتساب لم يُضف بعد", "WhatsApp number not configured yet")}"`}>${L("إرسال عبر واتساب", "Send via WhatsApp")}</a>
     <button class="btn-out" type="button" data-action="copy-msg">${L("نسخ نص الطلب", "Copy request text")}</button>
@@ -259,8 +260,8 @@ function renderSummary() {
   const est = estimate();
   const rows = state.items.map((it, i) => {
     const l = est.lines[i];
-    return `<li><div class="row"><b>${esc(itemTitle(it, i))} × ${fmtNum(it.qty)}</b><span>${l.status === "priced" ? fmtMoney(l.subtotal) : l.status === "manual" ? L("يدوي", "Manual") : "—"}</span></div>
-      <span class="num">${it.width ? esc(it.width) : "—"} × ${it.height ? esc(it.height) : "—"}</span> ${L("سم", "cm")}${specText(it) ? `<br><small>${esc(specText(it))}</small>` : ""}</li>`;
+    return `<li><img class="q-sum-img" src="img/p-${PRODUCT_MAP[it.productId].art}.svg" alt="" width="44" height="44"><div class="q-sum-body"><div class="row"><b>${esc(itemTitle(it, i))} × ${fmtNum(it.qty)}</b><span>${l.status === "priced" ? fmtMoney(l.subtotal) : l.status === "manual" ? L("يدوي", "Manual") : "—"}</span></div>
+      <span class="num">${it.width ? esc(it.width) : "—"} × ${it.height ? esc(it.height) : "—"}</span> ${L("سم", "cm")}${specText(it) ? `<br><small>${esc(specText(it))}</small>` : ""}</div></li>`;
   }).join("");
   const incomplete = est.lines.some((l) => l.status === "invalid");
   const totalTxt = incomplete ? "—" : est.status === "priced" ? fmtMoney(est.total) : est.status === "manual" ? L("تسعير يدوي", "Manual quote") : "—";
@@ -279,7 +280,7 @@ function render() {
   document.getElementById("q-side").hidden = done;
   document.getElementById("q-stepper-box").hidden = done;
   document.querySelector(".q-wrap").classList.toggle("is-done", done);
-  $steps.innerHTML = STEPS.map((s, i) => `<li><button type="button" class="${i === state.step ? "is-on" : ""} ${i < state.step ? "is-past" : ""}" data-action="goto" data-i="${i}" ${i === state.step || !canReach(i) ? "disabled" : ""} ${i === state.step ? 'aria-current="step"' : ""}><span class="n">0${i + 1}</span><span class="t">${t(s)}</span></button></li>`).join("");
+  $steps.innerHTML = STEPS.map((s, i) => `<li class="${i < state.step ? "is-past" : i === state.step ? "is-on" : ""}"><button type="button" class="${i === state.step ? "is-on" : ""} ${i < state.step ? "is-past" : ""}" data-action="goto" data-i="${i}" ${i === state.step || !canReach(i) ? "disabled" : ""} ${i === state.step ? 'aria-current="step"' : ""}><span class="n">${i < state.step ? ICON.tick : `0${i + 1}`}</span><span class="t">${t(s)}</span></button></li>`).join("");
   $main.innerHTML = [stepProduct, stepMeasure, stepSpecs, stepEstimate, stepCustomer, stepDone][state.step]();
   if (!done) renderSummary();
   document.body.classList.toggle("has-bar", !done);
@@ -308,7 +309,7 @@ async function submit() {
     // Informational only: a backend MUST recalculate the price from `items` + its own pricing data.
     estimate: { status: est.status, total: est.total, currency: est.currency, isSample: est.isSample, pricingVersion: est.version },
   };
-  const res = await deliver("quotation", payload);
+  const res = await deliver("quotation", payload, buildMessage({ ref, customer: c, items, estimate: est }));
   if (res.ref) { ref = res.ref; payload.ref = ref; }
   const message = buildMessage({ ref, customer: c, items, estimate: est });
   const submitted = { ref, payload: { ...payload, items: state.items.map((i) => ({ ...i })), customer: c }, estimate: est, delivered: res.delivered, message };

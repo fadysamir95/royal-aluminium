@@ -37,8 +37,7 @@ No framework and no build step: deploy the folder as-is to any static host.
 | `js/validation.js` | Arabic-digit parsing, Egyptian mobile validation |
 
 ## Before going live
-1. **Forms (template mechanism):** replace every `fk_your_access_key` in `index.html` and `quote.html` with your Formgong
-   access key (free at https://formgong.com/new). Until then the contact / site-visit forms show an error instead of sending.
+1. **Forms + calculator delivery (Formgong):** paste your Formgong access key (free at https://formgong.com/new) into `SITE.api.formgong.accessKey` in `js/config/site.js`. It is written into the contact / site-visit forms on both pages AND used to email every calculator request to you (reference, customer details, items, and the reference-only estimate). Until then forms show an error and calculator requests stay in the visitor's browser (WhatsApp / copy fallback).
 2. `js/config/site.js`: phone, WhatsApp (digits only, e.g. `2010xxxxxxxx`), email, working hours. Anything left `null` is
    hidden or disabled, never faked.
 3. `js/config/pricing.js`: replace the sample numbers with real prices and set `meta.isSample = false` (removes the

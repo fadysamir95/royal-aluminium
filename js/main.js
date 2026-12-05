@@ -271,6 +271,8 @@ import { PRODUCTS } from "./config/catalog.js";
   })();
 
   /* ---------- Header: mega menu ---------- */
+  var hdrScrolled = function () { var h = $("#hdr"); if (h) h.classList.toggle("is-scrolled", (window.scrollY || 0) > 24); };
+  window.addEventListener("scroll", hdrScrolled, { passive: true }); hdrScrolled();
   var hdr = $("#hdr"), megaBtn = $(".has-mega"), mega = $("#mega"), backdrop = $(".mega-backdrop"), megaOpen = false;
   var QUOTE = "quote.html";
   // Mega menu content: [label ar, label en, product id in js/config/catalog.js]
@@ -427,6 +429,8 @@ import { PRODUCTS } from "./config/catalog.js";
 
   /* ---------- Formgong forms: success only when the server answers success: true ---------- */
   $$("form.fg").forEach(function (form) {
+    var fgKey = SITE.api.formgong && SITE.api.formgong.accessKey, keyInput = form.elements.namedItem("access_key");
+    if (fgKey && keyInput) keyInput.value = fgKey;
     var send = $("button[type=submit]", form), label = $("[data-label]", form), status = $("[data-status]", form), text = label.textContent;
     form.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -447,12 +451,12 @@ import { PRODUCTS } from "./config/catalog.js";
   /* ---------- Contact details from js/config/site.js (only values that exist are shown) ---------- */
   function renderContact() {
     var c = SITE.contact, items = [];
-    if (c.phone) items.push(["tel:" + c.phone, c.phone]);
+    (c.phones || (c.phone ? [c.phone] : [])).forEach(function (p) { items.push(["tel:" + p, p]); });
     if (c.whatsapp) items.push(["https://wa.me/" + String(c.whatsapp).replace(/\D/g, ""), "WhatsApp"]);
     if (c.email) items.push(["mailto:" + c.email, c.email]);
     $$("[data-contact-links]").forEach(function (box) {
       $$(".dyn", box).forEach(function (n) { n.parentNode.removeChild(n); });
-      items.forEach(function (i) {
+      items.slice().reverse().forEach(function (i) {
         var a = document.createElement("a"); a.href = i[0]; a.textContent = i[1]; a.dir = "ltr";
         if (box.tagName === "UL") { var li = document.createElement("li"); li.className = "dyn"; li.appendChild(a); box.insertBefore(li, box.firstChild); }
         else { a.className = "dyn"; box.insertBefore(a, box.firstChild); }
