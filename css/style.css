@@ -1000,3 +1000,7 @@ section[id],footer[id]{scroll-margin-top:5rem}
 }
 
 .ftr .ftr-cta-btn .fi{color:#fff}
+.ftr-credit{color:#c6d2e3}
+.ftr-credit a{color:#fff;font-weight:600;border-bottom:1px solid rgba(79,208,219,.6);transition:color .18s,border-color .18s}
+.ftr-credit a:hover{color:#7fdbe4;border-color:#7fdbe4}
+.ftr-credit a:focus-visible{outline:2px solid var(--sun);outline-offset:3px;border-radius:.25rem}
