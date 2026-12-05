@@ -399,7 +399,11 @@ export function init() {
 
   const pid = new URLSearchParams(location.search).get("product");
   if (pid && PRODUCT_MAP[pid]) {
-    if (!state.items.some((i) => i.productId === pid && !i.width && !i.height)) addItem(pid);
+    // Items the visitor never filled in (no size / notes) are leftovers from an earlier pick: replace them,
+    // so choosing "kitchen" after "door" shows only the kitchen. Items with real input are kept.
+    state.items = state.items.filter((i) => i.width || i.height || i.notes);
+    if (!state.items.some((i) => i.productId === pid)) addItem(pid);
+    state.activeItem = Math.max(0, state.items.findIndex((i) => i.productId === pid));
     state.step = 1; history.replaceState(null, "", location.pathname);
   }
 
