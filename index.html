@@ -268,38 +268,44 @@
   </section>
 
   <!-- 5. Values: stacked tabs -->
-  <section class="sec3" id="values" aria-label="قيمنا" data-en-aria-label="Our values">
-    <div class="tabs" id="tabs">
-      <div class="top-nav" hidden></div>
-      <div class="tab" style="--i:0;background:#091d3b">
-        <div class="tab-content"><div class="tab-top">
-          <div class="tab-images"><div class="tiw b"><img src="img/val-1.webp" alt="" width="640" height="720" loading="lazy"></div><div class="tiw t"><img src="img/proj-1.webp" alt="" width="640" height="720" loading="lazy"></div></div>
-          <div class="tab-text"><p class="small" data-en="Precision">الدقة</p><h3 class="main" data-en="For people who want it to fit exactly">لمن يريد شغلًا يركب بالملّيمتر</h3><p class="secondary" data-en="Every piece is made on the real site measurements, taken at the visit. A clean fit means smoother opening, better sealing and a better look.">كل قطعة بتتصنع على مقاسات الموقع الفعلية بعد المعاينة. التركيب المظبوط معناه حركة أنعم، وإحكام أحسن، ومنظر أحلى.</p></div>
-        </div><button class="tab-bottom" type="button"><span>01.</span><b data-en="Precision">الدقة</b></button></div>
+  <section class="why" id="values" aria-labelledby="why-h" data-en-aria-labelledby="why-h">
+    <div class="why-in">
+      <div class="why-text">
+        <p class="small why-eyebrow" data-en="Why ROYAL?">لماذا رويال؟</p>
+        <h2 class="primary" id="why-h" data-en="Details that make the difference">تفاصيل تصنع الفرق</h2>
+        <p class="secondary" data-en="Integrated aluminum and glass solutions, with professional execution and high quality to suit different spaces and needs.">حلول متكاملة في أعمال الألومنيوم والزجاج، بتنفيذ احترافي وجودة عالية لتناسب مختلف المساحات والاحتياجات.</p>
+        <div class="why-list" role="tablist" aria-orientation="horizontal" aria-label="مميزات رويال" data-en-aria-label="ROYAL advantages">
+        <button class="why-item is-on" type="button" role="tab" id="why-tab-0" aria-selected="true" aria-controls="why-media" tabindex="0" data-i="0">
+          <svg class="why-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 16.5 16.5 3.5l4 4-13 13z"/><path d="m7 13 2 2M10 10l2 2M13 7l2 2"/></svg>
+          <b data-en="Exact measurements">دقة المقاسات</b>
+          <span data-en="Precise measuring and fabrication that fits your project’s dimensions and spaces.">قياس وتنفيذ دقيق يناسب أبعاد ومساحات مشروعك.</span>
+        </button>
+        <button class="why-item" type="button" role="tab" id="why-tab-1" aria-selected="false" aria-controls="why-media" tabindex="-1" data-i="1">
+          <svg class="why-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M9 3l3 6 3-6M12 21 9 9M12 21l3-12"/></svg>
+          <b data-en="Material quality">جودة الخامات</b>
+          <span data-en="Approved profiles and accessories for durability and a long service life.">استخدام قطاعات وأكسسوارات معتمدة لضمان المتانة وطول العمر.</span>
+        </button>
+        <button class="why-item" type="button" role="tab" id="why-tab-2" aria-selected="false" aria-controls="why-media" tabindex="-1" data-i="2">
+          <svg class="why-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="9" cy="6" rx="6" ry="2.5"/><path d="M3 6v4c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V6M3 10v4c0 1.4 2.7 2.5 6 2.5M15 11.5c3.3 0 6 1.1 6 2.5v4c0 1.4-2.7 2.5-6 2.5s-6-1.1-6-2.5v-4"/></svg>
+          <b data-en="Clear pricing">وضوح الأسعار</b>
+          <span data-en="A clear, transparent cost estimate before you confirm the order.">تقدير تكلفة واضح وشفاف قبل تأكيد الطلب.</span>
+        </button>
+        <button class="why-item" type="button" role="tab" id="why-tab-3" aria-selected="false" aria-controls="why-media" tabindex="-1" data-i="3">
+          <svg class="why-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          <b data-en="Professional workmanship">احترافية التنفيذ</b>
+          <span data-en="A specialist team from site visit through installation and handover.">فريق متخصص من المعاينة حتى التركيب والتسليم.</span>
+        </button>
+        </div>
+        <a class="why-cta" href="quote.html"><svg class="why-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7.5h7M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/></svg><span data-en="Calculate your project cost">احسب تكلفة شغلك</span><svg class="why-arr" aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
-      <div class="tab" style="--i:1;background:#0c2447">
-        <div class="tab-content"><div class="tab-top">
-          <div class="tab-images"><div class="tiw b"><img src="img/val-3.webp" alt="" width="640" height="720" loading="lazy"></div><div class="tiw t"><img src="img/dealers.webp" alt="" width="640" height="720" loading="lazy"></div></div>
-          <div class="tab-text"><p class="small" data-en="Quality">الجودة</p><h3 class="main" data-en="For people who never settle">لمن لا يقبل بأقل من المطلوب</h3><p class="secondary" data-en="We choose profile systems, glass and accessories with you, matched to your use and budget, and finish the work with care.">بنختار معاك نظام القطاع والزجاج والإكسسوارات على حسب استخدامك وميزانيتك، وبننهي الشغل بعناية.</p></div>
-        </div><button class="tab-bottom" type="button"><span>02.</span><b data-en="Quality">الجودة</b></button></div>
-      </div>
-      <div class="tab" style="--i:2;background:#102b55">
-        <div class="tab-content"><div class="tab-top">
-          <div class="tab-images"><div class="tiw b"><img src="img/proj-1.webp" alt="" width="640" height="720" loading="lazy"></div><div class="tiw t"><img src="img/val-3.webp" alt="" width="640" height="720" loading="lazy"></div></div>
-          <div class="tab-text"><p class="small" data-en="Clear pricing">وضوح السعر</p><h3 class="main" data-en="For people who want to know the cost first">لمن يريد أن يعرف التكلفة أولًا</h3><p class="secondary" data-en="Our online calculator shows an itemised estimate before you commit. The final price is confirmed after the workshop reviews your request and visits the site.">الحاسبة أونلاين بتوريك تقدير مفصّل قبل أي التزام. والسعر النهائي بيتأكد بعد ما الورشة تراجع طلبك وتعمل المعاينة.</p></div>
-        </div><button class="tab-bottom" type="button"><span>03.</span><b data-en="Clear pricing">وضوح السعر</b></button></div>
-      </div>
-      <div class="tab" style="--i:3;background:#143a6e">
-        <div class="tab-content"><div class="tab-top">
-          <div class="tab-images"><div class="tiw b"><img src="img/dealers.webp" alt="" width="640" height="720" loading="lazy"></div><div class="tiw t"><img src="img/val-1.webp" alt="" width="640" height="720" loading="lazy"></div></div>
-          <div class="tab-text"><p class="small" data-en="Workmanship">التنفيذ</p><h3 class="main" data-en="For people who want the right hands on the job">لمن يريد فنيين متخصصين على الشغل</h3><p class="secondary" data-en="Cutting and assembly in our workshop, then installation by technicians who adjust the movement and sealing before handover.">قص وتجميع في ورشتنا، وبعدين تركيب بفنيين بيظبطوا الحركة والإحكام قبل التسليم.</p></div>
-        </div><button class="tab-bottom" type="button"><span>04.</span><b data-en="Workmanship">التنفيذ</b></button></div>
-      </div>
-      <div class="tab" style="--i:4;background:#0a7f8c">
-        <div class="tab-content"><div class="tab-top">
-          <div class="tab-images"><div class="tiw b"><img src="img/val-1.webp" alt="" width="640" height="720" loading="lazy"></div><div class="tiw t"><img src="img/val-3.webp" alt="" width="640" height="720" loading="lazy"></div></div>
-          <div class="tab-text"><p class="small" data-en="Commitment">الالتزام</p><h3 class="main" data-en="For people who value being followed up">لمن يقدّر المتابعة حتى التسليم</h3><p class="secondary" data-en="We answer your questions, review measurements and specifications with you before fabrication, and stay in touch until the work is delivered.">بنرد على استفساراتك، وبنراجع المقاسات والمواصفات معاك قبل التصنيع، وبنفضل على تواصل لحد تسليم الشغل.</p></div>
-        </div><button class="tab-bottom" type="button"><span>05.</span><b data-en="Commitment">الالتزام</b></button></div>
+      <div class="why-media" id="why-media" role="tabpanel" aria-labelledby="why-tab-0">
+        <div class="why-frame">
+          <img class="why-img is-on" src="img/house-on.webp" alt="واجهة زجاجية بإطارات ألوميتال (صورة توضيحية)" data-en-alt="Glass front with aluminum frames (illustrative)" width="2400" height="1200">
+          <img class="why-img" src="img/val-3.webp" alt="قطاعات ألوميتال بتشطيب متين (صورة توضيحية)" data-en-alt="Aluminum profiles with a durable finish (illustrative)" width="2400" height="1200" loading="lazy">
+          <img class="why-img" src="img/proj-4.webp" alt="مساحة عمل حديثة بواجهات زجاجية (صورة توضيحية)" data-en-alt="Modern workspace with glazing (illustrative)" width="2400" height="1200" loading="lazy">
+          <img class="why-img" src="img/proj-1.webp" alt="قواطع زجاج وألوميتال منفّذة باحتراف (صورة توضيحية)" data-en-alt="Glass and aluminum partitions, professionally installed (illustrative)" width="2400" height="1200" loading="lazy">
+          <div class="why-badge"><img src="img/logo-mark.webp" alt="" width="44" height="44" loading="lazy"><div><b>ROYAL</b><small data-en="Aluminum Works, Trading &amp; Systems">Aluminum Works, Trading &amp; Systems</small></div></div>
+        </div>
       </div>
     </div>
   </section>

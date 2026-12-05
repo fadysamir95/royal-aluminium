@@ -239,38 +239,33 @@ import { PRODUCTS, PRODUCT_MAP, OPENING_MAP } from "./config/catalog.js";
     });
   })();
 
-  /* ---------- 5. Values: earlier cards slide up (y = -section height, .8s power2.inOut) ---------- */
+  /* ---------- 5. Why ROYAL: pick a feature, the picture cross-fades ---------- */
   (function () {
-    var sec = $(".sec3"), tabs = $$(".tab"), nav = $(".top-nav"), n = tabs.length, at = 0, tweens = [];
-    if (!sec) return;
-    function build() {
-      tweens.forEach(function (t) { if (t) t.kill(); });
-      var h = sec.offsetHeight;
-      tweens = tabs.map(function (t, i) { return i === n - 1 ? null : gsap.to(t, { y: -h, duration: reduce ? .01 : .8, ease: "power2.inOut", paused: true }); });
-      for (var i = 0; i < at; i++) tweens[i].progress(1);
+    var sec = $(".why"); if (!sec) return;
+    var items = $$(".why-item", sec), imgs = $$(".why-img", sec), panel = $("#why-media"), cur = 0;
+    function set(i, focus) {
+      cur = i;
+      items.forEach(function (o, k) { var on = k === i; o.classList.toggle("is-on", on); o.setAttribute("aria-selected", on); o.tabIndex = on ? 0 : -1; });
+      imgs.forEach(function (o, k) { o.classList.toggle("is-on", k === i); });
+      panel.setAttribute("aria-labelledby", "why-tab-" + i);
+      if (focus) items[i].focus();
     }
-    function drawNav(show) {
-      nav.innerHTML = ""; nav.hidden = at === 0;
-      for (var i = 0; i < at; i++) {
-        var b = document.createElement("button"); b.type = "button";
-        b.innerHTML = "<span>0" + (i + 1) + ".</span><span>" + $(".tab-bottom b", tabs[i]).textContent + "</span>";
-        b.addEventListener("click", go.bind(null, i)); nav.appendChild(b);
-      }
-      nav.classList.toggle("visible", !!show);
+    items.forEach(function (o, i) {
+      o.addEventListener("click", function () { set(i); });
+      if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) o.addEventListener("mouseenter", function () { set(i); });
+      o.addEventListener("keydown", function (e) {
+        var n = items.length, d = 0, rtl = getLang() === "ar";
+        if (e.key === "ArrowRight") d = rtl ? -1 : 1; else if (e.key === "ArrowLeft") d = rtl ? 1 : -1;
+        else if (e.key === "ArrowDown") d = 1; else if (e.key === "ArrowUp") d = -1;
+        else if (e.key === "Home") { e.preventDefault(); return set(0, true); } else if (e.key === "End") { e.preventDefault(); return set(n - 1, true); }
+        if (d) { e.preventDefault(); set((cur + d + n) % n, true); }
+      });
+    });
+    if (!reduce) {
+      var els = [$(".why-text", sec), $(".why-media", sec)];
+      gsap.set(els, { autoAlpha: 0, y: 28 });
+      ScrollTrigger.create({ trigger: sec, start: "top 75%", once: true, onEnter: function () { gsap.to(els, { autoAlpha: 1, y: 0, duration: .9, ease: "power3.out", stagger: .15 }); } });
     }
-    function go(k) {
-      if (k === at) return;
-      if (k > at) {
-        for (var i = at; i < k; i++) tweens[i] && tweens[i].play();
-        var last = tweens[k - 1]; at = k; drawNav(false);
-        if (last) last.eventCallback("onComplete", function () { nav.classList.add("visible"); }); else nav.classList.add("visible");
-      } else {
-        for (var j = k; j < at; j++) tweens[j] && tweens[j].reverse();
-        at = k; drawNav(k > 0);
-      }
-    }
-    tabs.forEach(function (t, i) { $(".tab-bottom", t).addEventListener("click", function () { go(i); }); });
-    build(); window.addEventListener("resize", build);
   })();
 
   /* ---------- Header: mega menu ---------- */
