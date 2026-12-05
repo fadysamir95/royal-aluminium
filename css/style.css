@@ -886,7 +886,7 @@ section[id],footer[id]{scroll-margin-top:5rem}
 .ftr .col-t::after{content:"";position:absolute;inset-inline-start:0;bottom:0;width:2rem;height:3px;border-radius:3px;background:var(--sun)}
 .ftr-cols ul{display:flex;flex-direction:column;gap:.875rem}
 .ftr-cols li{display:block}
-.ftr-cols a,.ftr-cols .linkish,.ftr-static{display:flex;align-items:center;gap:.75rem;font-size:.9375rem;line-height:1.4;color:#c6d2e3;text-align:start;transition:color .18s ease,transform .18s ease}
+.ftr-cols a,.ftr-cols .linkish,.ftr-cols .ftr-static{display:flex;align-items:center;gap:.75rem;font-size:.9375rem;line-height:1.4;color:#c6d2e3;text-align:start;transition:color .18s ease,transform .18s ease}
 .ftr-cols a:hover,.ftr-cols .linkish:hover{color:#fff}
 .ftr-cols a:hover .chev{transform:translateX(3px)}
 [dir=rtl] .ftr-cols a:hover .chev{transform:translateX(-3px)}
@@ -1147,3 +1147,11 @@ section[id],footer[id]{scroll-margin-top:5rem}
 @media (max-width:1080px){.q-bg{display:none}}
 .page-quote .q-steps{padding:.75rem 1rem;border-radius:0;background:linear-gradient(to right,transparent 0,rgba(245,247,250,.9) 24%);-webkit-backdrop-filter:none;backdrop-filter:none}
 @media (max-width:1080px){.page-quote .q-steps{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0}}
+/* quantity stepper: one joined control (the page-wide .inp radius used to round the middle field and open gaps) */
+.page-quote .q-qty{display:flex;align-items:stretch}
+.page-quote .q-qty button{width:2.9rem;flex:none;border:1px solid var(--line);border-radius:0;font-size:1.25rem;line-height:1;transition:background-color .15s,color .15s,border-color .15s}
+.page-quote .q-qty button:first-child{border-start-start-radius:.75rem;border-end-start-radius:.75rem}
+.page-quote .q-qty button:last-child{border-start-end-radius:.75rem;border-end-end-radius:.75rem}
+.page-quote .q-qty .inp{flex:1;min-width:0;border-radius:0;margin-inline:-1px;position:relative;text-align:center}
+.page-quote .q-qty .inp:focus,.page-quote .q-qty .inp:focus-visible{z-index:1}
+.page-quote .q-qty button:hover{position:relative;z-index:1}
