@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en" class="no-scroll">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fulgor — LED lighting systems</title>
+<meta name="description" content="Fulgor designs and makes LED lighting for homes, shops, offices and streets. Technical sheets, catalogue, dealers and a trade area.">
+<meta name="theme-color" content="#f7f6f3">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/poppins-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/hero-1.webp" as="image" fetchpriority="high">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<!-- Lucerna — a Formgong site template for a lighting maker. The brand Fulgor, its products and numbers are fictional. -->
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="wordmark" viewBox="0 0 236 60">
+    <text x="0" y="46" font-family="Poppins, sans-serif" font-weight="600" font-size="50" textLength="206" lengthAdjust="spacingAndGlyphs" fill="currentColor">fulgor</text>
+    <circle cx="224" cy="40" r="7" fill="#ffb800"/>
+  </symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="chev" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m15.5 15.5 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 19.5c1.3-3.4 3.8-4.9 7-4.9s5.7 1.5 7 4.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="power" viewBox="0 0 24 24"><path d="M12 3v7m6.36-3.36a8.5 8.5 0 1 1-12.72 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="6" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -9" result="g"/><feComposite in="SourceGraphic" in2="g" operator="atop"/></filter>
+</svg>
+
+<!-- Preloader: the wordmark is swept by a dim light, goes dark, then switches fully on (7s, like a tube warming up) -->
+<div class="preloader" aria-hidden="true">
+  <div class="pre-mark">
+    <svg class="pre-dim" viewBox="0 0 236 60"><use href="#wordmark"/></svg>
+    <svg class="pre-on" viewBox="0 0 236 60"><use href="#wordmark"/></svg>
+  </div>
+</div>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hdr" id="hdr">
+  <a class="logo" href="#top" aria-label="Fulgor, home"><svg viewBox="0 0 236 60"><use href="#wordmark"/></svg></a>
+  <nav class="menu" aria-label="Main">
+    <button class="menu-link has-mega" type="button" aria-expanded="false" aria-controls="mega">Products &amp; Applications <svg class="ic"><use href="#chev"/></svg></button>
+    <a class="menu-link" href="#highlights">Technical Documents</a>
+    <a class="menu-link" href="#about">About Us</a>
+    <a class="menu-link" href="#highlights">Where to Buy</a>
+  </nav>
+  <div class="extra">
+    <button class="btn-contact" type="button" data-open="contact">Contact <svg class="ic"><use href="#arrow"/></svg></button>
+    <div class="search-bar" id="searchBar">
+      <input class="search-input" id="q" type="search" placeholder="Search products" aria-label="Search products" autocomplete="off" tabindex="-1">
+      <button class="circ" type="button" id="searchBtn" aria-label="Search" aria-expanded="false"><svg class="ic"><use href="#search"/></svg></button>
+      <ul class="results" id="results" hidden></ul>
+    </div>
+    <div class="login" id="login">
+      <button class="login-bar is-collapsed" type="button" id="loginBtn" aria-expanded="false" aria-controls="tradeWrap"><span class="login-label">Trade area</span><span class="login-avatar"><svg class="ic"><use href="#user"/></svg></span></button>
+      <div class="login-form-wrap" id="tradeWrap"><div class="login-form-inner">
+        <div class="login-card">
+          <p class="login-h">Ask for a trade account</p>
+          <!-- Formgong form. Replace fk_your_access_key with the access key from your Formgong dashboard. -->
+          <form class="fg" action="https://formgong.com/submit" method="POST">
+            <input type="hidden" name="access_key" value="fk_your_access_key">
+            <input type="hidden" name="subject" value="Trade account request">
+            <div aria-hidden="true" class="hp"><label>Leave this field empty<input name="botcheck" tabindex="-1" autocomplete="off"></label></div>
+            <div class="fg-fields">
+              <input class="inp" name="name" autocomplete="name" placeholder="Name" aria-label="Name" required>
+              <input class="inp" name="email" type="email" autocomplete="email" placeholder="Work email" aria-label="Work email" required>
+              <input class="inp" name="company" autocomplete="organization" placeholder="Company" aria-label="Company" required>
+              <button class="btn-wide" type="submit"><span data-label>Request access</span></button>
+              <p class="fg-status" data-status role="status" aria-live="polite"></p>
+            </div>
+            <div class="fg-sent" tabindex="-1"><p class="fg-sent-h">Thank you, <span data-name>there</span>.</p><p>We will check your details and send your login within two working days.</p><button class="link-u" type="button" data-again>Send another</button></div>
+          </form>
+          <p class="credit">Powered by <a href="https://formgong.com" rel="noopener">Formgong</a></p>
+        </div>
+      </div></div>
+    </div>
+  </div>
+  <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mmenu"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+
+  <div class="mega" id="mega">
+    <div class="mega-in">
+      <div class="mega-left">
+        <button class="mega-cat is-on" type="button" data-cat="0">Indoor</button>
+        <button class="mega-cat" type="button" data-cat="1">Outdoor</button>
+        <button class="mega-cat" type="button" data-cat="2">LED strips &amp; Neon</button>
+        <button class="mega-cat" type="button" data-cat="3">Lamps &amp; Trims</button>
+        <button class="mega-cat" type="button" data-cat="4">Industry &amp; Emergency</button>
+        <button class="mega-cat" type="button" data-cat="5">Smart Control</button>
+        <a class="btn-out sm" href="#highlights">See all categories <svg class="ic"><use href="#arrow"/></svg></a>
+      </div>
+      <div class="mega-mid" data-mega-body>
+        <div class="mega-group"><p class="mega-h" data-mega-h>Indoor lighting</p><ul data-mega-a><li><a href="#projects">Downlights</a></li><li><a href="#projects">Tracklights</a></li><li><a href="#projects">Decorative</a></li><li><a href="#projects">Panels</a></li><li><a href="#projects">Battens</a></li></ul>
+          <a class="btn-out sm" href="#projects">See all in <span data-mega-name>Indoor</span> <svg class="ic"><use href="#arrow"/></svg></a></div>
+        <div class="mega-group"><p class="mega-h">Lighting by space</p><ul><li><a href="#projects">Retail</a></li><li><a href="#projects">Bedrooms</a></li><li><a href="#projects">Bathrooms</a></li><li><a href="#projects">Kitchen</a></li><li><a href="#projects">Living room</a></li><li><a href="#projects">Garage</a></li></ul></div>
+      </div>
+      <div class="mega-right" data-mega-feat>
+        <p class="mega-h">Featured</p>
+        <a class="mega-card" href="#projects"><img src="img/prod-line.webp" alt="" width="600" height="600" loading="lazy"><span>VEGA linear</span></a>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="mega-backdrop"></div>
+
+<div class="mmenu" id="mmenu" aria-hidden="true">
+  <div class="mm-overlay"></div>
+  <div class="mm-panel" role="dialog" aria-modal="true" aria-label="Menu">
+    <button class="mm-close" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 4l16 16M20 4 4 20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    <nav class="mm-content" aria-label="Mobile">
+      <a class="mm-btn" href="#highlights">Products &amp; Applications</a>
+      <a class="mm-btn" href="#highlights">Technical Documents</a>
+      <a class="mm-btn" href="#about">About Us</a>
+      <a class="mm-btn" href="#highlights">Where to Buy</a>
+      <button class="mm-bottom" type="button" data-open="contact"><span>Contact</span><svg viewBox="0 0 41 41" width="40" height="40" fill="none"><rect x="2.5" y="2.5" width="36" height="36" rx="18" stroke="#fff"/><path d="M15 26 26 15M17 15h9v9" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/></svg></button>
+    </nav>
+  </div>
+</div>
+
+<div id="smooth-wrapper"><div id="smooth-content">
+<main id="main">
+  <!-- 1. Hero slider -->
+  <section class="hero" id="top" aria-label="Highlights">
+    <div class="slide" id="slide-0" style="background-image:url(img/hero-1.webp)">
+      <div class="slide-content"><h1>Light that draws the way forward.</h1><p>Every project is a chance to turn your idea into light. We walk the whole route with you.</p></div>
+    </div>
+    <div class="slide" id="slide-1" style="background-image:url(img/hero-2.webp)">
+      <div class="slide-content"><h2 class="h1">Together, we light up what comes next.</h2><p>Efficient lighting where new technology, low energy use, fair cost and lasting quality meet.</p></div>
+    </div>
+    <div class="slider-nav" role="tablist" aria-label="Slides">
+      <button class="nav-item is-on" type="button" role="tab" aria-selected="true" data-slide="0">01</button>
+      <button class="nav-item" type="button" role="tab" aria-selected="false" data-slide="1">02</button>
+    </div>
+    <span class="nav-hl" aria-hidden="true"></span>
+  </section>
+
+  <!-- 2. Highlights -->
+  <section class="sec2" id="highlights">
+    <div class="sec2-in">
+      <div class="sec2-text">
+        <p class="small">Highlights</p>
+        <h2 class="primary">The right file, right when you need it.</h2>
+        <p class="secondary">Quick access to technical sheets, catalogues and news. Clear, tidy documents make your work easier and help you decide fast and well.</p>
+      </div>
+      <div class="grid">
+        <a class="card-img span4 bottom" href="#highlights" style="--ratio:460/250">
+          <img src="img/docs.webp" alt="" width="1000" height="667" loading="lazy">
+          <span class="ct"><span class="ct-main">Technical sheets</span><span class="ct-desc">Browse our newest catalogues.</span></span>
+          <span class="arrow-btn" aria-hidden="true"><svg class="ic"><use href="#arrow"/></svg></span>
+        </a>
+        <a class="prod span3" href="#projects">
+          <img src="img/prod-street.webp" alt="" width="600" height="600" loading="lazy">
+          <span class="pt"><span class="pt-name">ARGO high-bay</span><span class="pt-desc"><i>60/80/100 W</i><i>3CCT</i></span></span>
+        </a>
+        <div class="stat span2 bottom" style="--ratio:240/160">
+          <canvas class="silk" data-silk="sun" aria-hidden="true"></canvas>
+          <div class="stat-in"><b>148</b><span>Shops across the country</span></div>
+        </div>
+        <a class="card-img dealers span3 bottom" href="#highlights" style="--ratio:340/250">
+          <img src="img/dealers.webp" alt="" width="1000" height="736" loading="lazy">
+          <span class="ct"><span class="ct-main">Dealers</span><span class="ct-desc">Your trade area, with every file in one place.</span></span>
+          <span class="arrow-btn" aria-hidden="true"><svg class="ic"><use href="#arrow"/></svg></span>
+        </a>
+        <a class="prod span3" href="#projects">
+          <img src="img/prod-flood.webp" alt="" width="600" height="600" loading="lazy">
+          <span class="pt"><span class="pt-name">TERA 3CCT</span><span class="pt-desc"><i>Dimmable 0–10 V</i><i>160 lm/W</i></span></span>
+        </a>
+        <a class="card-img span6" href="#highlights" style="--ratio:710/340">
+          <img src="img/catalogue.webp" alt="" width="1420" height="680" loading="lazy">
+          <span class="ct"><span class="ct-main">Catalogue 2026</span><span class="ct-desc">Our whole range in one book.</span></span>
+          <span class="arrow-btn" aria-hidden="true"><svg class="ic"><use href="#arrow"/></svg></span>
+        </a>
+        <a class="prod span3 tablet-full" href="#projects">
+          <img src="img/prod-ring.webp" alt="" width="600" height="600" loading="lazy">
+          <span class="pt"><span class="pt-name">CIRA 3CCT</span><span class="pt-desc"><i>IP54 panel</i><i>UGR &lt; 19</i></span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Projects: drag strip -->
+  <section class="sec4" id="projects">
+    <div class="info">
+      <svg class="circ-text" viewBox="0 0 150 150" width="150" height="150" role="button" tabindex="0" aria-label="Next project">
+        <defs><path id="ring" d="M75,75 m-58,0 a58,58 0 1,1 116,0 a58,58 0 1,1 -116,0"/></defs>
+        <g class="circ-rot"><text font-size="11" letter-spacing="3.6" fill="#8a8f9c" font-family="Poppins, sans-serif"><textPath href="#ring">DRAG TO SEE MORE GREAT PROJECTS ·</textPath></text></g>
+        <path d="M52 75h46M88 65l10 10-10 10" fill="none" stroke="#8a8f9c" stroke-width="1.2"/>
+      </svg>
+      <div class="info-text">
+        <p class="small">Projects</p>
+        <h2 class="primary">Ideas that light the way.</h2>
+        <p class="secondary">Explore tailored lighting, planned to answer exactly what each space and each client needs.</p>
+      </div>
+    </div>
+    <div class="track-wrap">
+      <div class="track" id="track">
+        <div class="pslide"><img src="img/proj-1.webp" alt="Meeting room under a suspended frame of light" width="1400" height="1050" loading="lazy" draggable="false">
+          <div class="goo" data-stop-drag>
+            <button class="ptr" style="left:30%;top:16%" type="button" aria-label="VEGA 3CCT"><span class="tip"><b>VEGA 3CCT</b><small>Linear profile</small></span></button>
+            <button class="ptr" style="left:68%;top:22%" type="button" aria-label="T connector"><span class="tip"><b>T connector for VEGA</b><small>Accessory</small></span></button>
+          </div></div>
+        <div class="pslide"><img src="img/proj-2.webp" alt="Boutique with lines of light in the ceiling" width="1400" height="1050" loading="lazy" draggable="false">
+          <div class="goo" data-stop-drag>
+            <button class="ptr" style="left:44%;top:12%" type="button" aria-label="NOVA line"><span class="tip"><b>NOVA 13 W 3CCT</b><small>Recessed line</small></span></button>
+            <button class="ptr" style="left:22%;top:50%" type="button" aria-label="Wall line"><span class="tip"><b>Wall line 24 V</b><small>Profile</small></span></button>
+          </div></div>
+        <div class="pslide"><img src="img/proj-3.webp" alt="Restaurant with warm pendant and cove lights" width="1400" height="1050" loading="lazy" draggable="false">
+          <div class="goo" data-stop-drag>
+            <button class="ptr" style="left:28%;top:34%" type="button" aria-label="ORB pendant"><span class="tip"><b>ORB pendant</b><small>Decorative</small></span></button>
+            <button class="ptr" style="left:62%;top:40%" type="button" aria-label="COB strip"><span class="tip"><b>Strip 24 V COB</b><small>130 lm/W</small></span></button>
+          </div></div>
+        <div class="pslide"><img src="img/proj-4.webp" alt="Open office under ring pendants" width="1400" height="1050" loading="lazy" draggable="false">
+          <div class="goo" data-stop-drag>
+            <button class="ptr" style="left:48%;top:18%" type="button" aria-label="HALO ring"><span class="tip"><b>HALO 3CCT</b><small>Ring pendant</small></span></button>
+          </div></div>
+      </div>
+      <div class="track-progress" aria-hidden="true"><span></span></div>
+    </div>
+  </section>
+
+  <!-- 4. About + lighting zones -->
+  <section class="sec5" id="about">
+    <div class="sec5-text">
+      <p class="small">About Us</p>
+      <h2 class="primary">Committed to excellence</h2>
+      <p class="secondary">For over ten years a name builders trust: solid engineering, plain talk and lighting shaped around what our partners and clients really ask for.</p>
+      <a class="btn-out" href="#values">Learn more <svg class="ic"><use href="#arrow"/></svg></a>
+    </div>
+    <div class="img-container">
+      <div class="img-wrap">
+        <div class="img-inner">
+          <div class="scene"><img src="img/house-off.webp" alt="A modern house at dusk with garden and carport" width="2400" height="1200" loading="lazy"></div>
+          <div class="layer z1" data-z="1"><img src="img/house-on.webp" alt="" width="2400" height="1200" loading="lazy"></div>
+          <div class="layer z2" data-z="2"><img src="img/house-on.webp" alt="" width="2400" height="1200" loading="lazy"></div>
+          <div class="layer z3" data-z="3"><img src="img/house-on.webp" alt="" width="2400" height="1200" loading="lazy"></div>
+          <div class="layer z4" data-z="4"><img src="img/house-on.webp" alt="" width="2400" height="1200" loading="lazy"></div>
+          <div class="layer z5" data-z="5"><img src="img/house-on.webp" alt="" width="2400" height="1200" loading="lazy"></div>
+        </div>
+      </div>
+      <div class="controls" aria-hidden="true">
+        <div class="controls-in">
+          <p class="controls-title">Switches</p>
+          <div class="switch-row">
+            <div class="switch-col"><button class="toggle" type="button" role="switch" aria-checked="false" data-z="1" aria-label="Zone 1, upper floor"><span class="knob"><svg width="14" height="14"><use href="#power"/></svg></span></button><span class="sw-label">Zone 1</span></div>
+            <div class="switch-col"><button class="toggle" type="button" role="switch" aria-checked="false" data-z="2" aria-label="Zone 2, living room"><span class="knob"><svg width="14" height="14"><use href="#power"/></svg></span></button><span class="sw-label">Zone 2</span></div>
+            <div class="switch-col"><button class="toggle" type="button" role="switch" aria-checked="false" data-z="3" aria-label="Zone 3, garden"><span class="knob"><svg width="14" height="14"><use href="#power"/></svg></span></button><span class="sw-label">Zone 3</span></div>
+            <div class="switch-col"><button class="toggle" type="button" role="switch" aria-checked="false" data-z="4" aria-label="Zone 4, carport"><span class="knob"><svg width="14" height="14"><use href="#power"/></svg></span></button><span class="sw-label">Zone 4</span></div>
+            <div class="switch-col"><button class="toggle" type="button" role="switch" aria-checked="false" data-z="5" aria-label="Zone 5, eaves"><span class="knob"><svg width="14" height="14"><use href="#power"/></svg></span></button><span class="sw-label">Zone 5</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Values: stacked tabs -->
+  <section class="sec3" id="values" aria-label="Our values">
+    <div class="tabs" id="tabs">
+      <div class="top-nav" hidden></div>
+      <div class="tab" style="--i:0;background:#1d2230">
+        <div class="tab-content"><div class="tab-top">
+          <div class="tab-images"><div class="tiw b"><img src="img/val-1.webp" alt="" width="640" height="720" loading="lazy"></div><div class="tiw t"><img src="img/val-2.webp" alt="" width="640" height="720" loading="lazy"></div></div>
+          <div class="tab-text"><p class="small">Innovation</p><h3 class="main">For people who ask more of their lighting</h3><p class="secondary">Fulgor turns light into ideas that change a room. We look ahead and back technology that gives you the light you need today, and the light you did not know you needed yet. Function, efficiency and output, made for demanding people.</p></div>
+        </div><button class="tab-bottom" type="button"><span>01.</span><b>Innovation</b></button></div>
+      </div>
+      <div class="tab" style="--i:1;background:#232b45">
+        <div class="tab-content"><div class="tab-top">
+          <div class="tab-images"><div class="tiw b"><img src="img/val-3.webp" alt="" width="640" height="720" loading="lazy"></div><div class="tiw t"><img src="img/val-4.webp" alt="" width="640" height="720" loading="lazy"></div></div>
+          <div class="tab-text"><p class="small">Quality</p><h3 class="main">For people who never settle</h3><p class="secondary">We hold ourselves to real quality. Every product is tested, certified and built with care for lifespan, safety and reliability, so it keeps the same output today and for years to come.</p></div>
+        </div><button class="tab-bottom" type="button"><span>02.</span><b>Quality</b></button></div>
+      </div>
+      <div class="tab" style="--i:2;background:#27345e">
+        <div class="tab-content"><div class="tab-top">
+          <div class="tab-images"><div class="tiw b"><img src="img/val-2.webp" alt="" width="640" height="720" loading="lazy"></div><div class="tiw t"><img src="img/val-3.webp" alt="" width="640" height="720" loading="lazy"></div></div>
+          <div class="tab-text"><p class="small">Efficiency</p><h3 class="main">For people who value every resource</h3><p class="secondary">Our LED lighting gets the most from every watt, cutting energy use and running costs. Efficiency means savings and a lighter footprint: a smart choice that keeps paying back.</p></div>
+        </div><button class="tab-bottom" type="button"><span>03.</span><b>Efficiency</b></button></div>
+      </div>
+      <div class="tab" style="--i:3;background:#2a3d7d">
+        <div class="tab-content"><div class="tab-top">
+          <div class="tab-images"><div class="tiw b"><img src="img/val-4.webp" alt="" width="640" height="720" loading="lazy"></div><div class="tiw t"><img src="img/val-1.webp" alt="" width="640" height="720" loading="lazy"></div></div>
+          <div class="tab-text"><p class="small">Expertise</p><h3 class="main">For people who want the right hands on the job</h3><p class="secondary">Our team brings know-how, experience and care to deliver lighting you can count on. We do not only know what to do, we know how to do it, with rigour at every step.</p></div>
+        </div><button class="tab-bottom" type="button"><span>04.</span><b>Expertise</b></button></div>
+      </div>
+      <div class="tab" style="--i:4;background:#1f4fe0">
+        <div class="tab-content"><div class="tab-top">
+          <div class="tab-images"><div class="tiw b"><img src="img/val-1.webp" alt="" width="640" height="720" loading="lazy"></div><div class="tiw t"><img src="img/val-3.webp" alt="" width="640" height="720" loading="lazy"></div></div>
+          <div class="tab-text"><p class="small">Sustainability</p><h3 class="main">For people who see sustainability as a principle, not a trend</h3><p class="secondary">We work responsibly, with products and habits that respect the planet and leave a greener future.</p></div>
+        </div><button class="tab-bottom" type="button"><span>05.</span><b>Sustainability</b></button></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ftr">
+  <canvas class="silk" data-silk="ink" aria-hidden="true"></canvas>
+  <div class="ftr-content">
+    <p class="ftr-main">The trust that lights up your projects.</p>
+    <div>
+      <div class="ftr-cols">
+        <div><p class="col-t">Resources</p><ul><li><a href="#highlights">News</a></li><li><a href="#highlights">Brochures</a></li><li><a href="#highlights">Catalogue</a></li><li><a href="#highlights">Technical sheets</a></li></ul></div>
+        <div><p class="col-t">Information</p><ul><li><a href="#highlights">Dealers</a></li><li><a href="#about">About us</a></li></ul></div>
+        <div><p class="col-t">Categories</p><ul><li><a href="#projects">Indoor lighting</a></li><li><a href="#projects">Outdoor lighting</a></li><li><a href="#projects">LED &amp; Neon</a></li><li><a href="#projects">Lamps &amp; Trims</a></li><li><a href="#projects">Industry &amp; Emergency</a></li><li><a href="#projects">Smart Control</a></li></ul></div>
+        <div><ul><li><a href="mailto:hello@fulgor.example">hello@fulgor.example</a></li><li><a href="#top">Instagram</a></li><li><button class="linkish" type="button" data-open="contact">Write to us</button></li></ul></div>
+      </div>
+      <div class="ftr-acc">
+        <div class="acc"><button class="acc-btn" type="button" aria-expanded="false">Resources <i class="acc-ic"></i></button><div class="acc-panel"><div class="acc-in"><a href="#highlights">News</a><a href="#highlights">Brochures</a><a href="#highlights">Catalogue</a><a href="#highlights">Technical sheets</a></div></div></div>
+        <div class="acc"><button class="acc-btn" type="button" aria-expanded="false">Information <i class="acc-ic"></i></button><div class="acc-panel"><div class="acc-in"><a href="#highlights">Dealers</a><a href="#about">About us</a></div></div></div>
+        <div class="acc"><button class="acc-btn" type="button" aria-expanded="false">Categories <i class="acc-ic"></i></button><div class="acc-panel"><div class="acc-in"><a href="#projects">Indoor lighting</a><a href="#projects">Outdoor lighting</a><a href="#projects">LED &amp; Neon</a><a href="#projects">Lamps &amp; Trims</a><a href="#projects">Industry &amp; Emergency</a><a href="#projects">Smart Control</a></div></div></div>
+        <div class="acc"><button class="acc-btn" type="button" aria-expanded="false">Contacts <i class="acc-ic"></i></button><div class="acc-panel"><div class="acc-in"><a href="mailto:hello@fulgor.example">hello@fulgor.example</a><a href="#top">Instagram</a><button class="linkish" type="button" data-open="contact">Write to us</button></div></div></div>
+      </div>
+      <div class="bottom-bar"><span class="copy">FULGOR © 2026. All rights reserved.</span><span class="inst"><a href="#top">Terms &amp; Conditions</a><a href="#top">Privacy Policy</a><a href="https://formgong.com" rel="noopener">Powered by Formgong</a></span></div>
+    </div>
+  </div>
+</footer>
+</div></div>
+
+<!-- Contact drawer -->
+<div class="scrim"></div>
+<aside class="drawer" id="contact" role="dialog" aria-modal="true" aria-labelledby="contact-h" aria-hidden="true">
+  <div class="drawer-head"><p id="contact-h">Tell us about your project</p><button class="drawer-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 4l16 16M20 4 4 20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
+  <div class="drawer-body">
+    <!-- Formgong form. Replace fk_your_access_key with the access key from your Formgong dashboard. -->
+    <form class="fg" action="https://formgong.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="fk_your_access_key">
+      <input type="hidden" name="subject" value="New project enquiry">
+      <div aria-hidden="true" class="hp"><label>Leave this field empty<input name="botcheck" tabindex="-1" autocomplete="off"></label></div>
+      <div class="fg-fields">
+        <label class="fld"><span>Name</span><input class="inp" name="name" autocomplete="name" required></label>
+        <label class="fld"><span>Email</span><input class="inp" name="email" type="email" autocomplete="email" required></label>
+        <label class="fld"><span>Company <i>(optional)</i></span><input class="inp" name="company" autocomplete="organization"></label>
+        <label class="fld"><span>Type of project</span><select class="inp" name="project"><option>Home</option><option>Shop or restaurant</option><option>Office</option><option>Outdoor or street</option><option>Industry</option></select></label>
+        <label class="fld"><span>Message</span><textarea class="inp" name="message" rows="5" required></textarea></label>
+        <button class="btn-wide" type="submit"><span data-label>Send</span></button>
+        <p class="fg-status" data-status role="status" aria-live="polite"></p>
+      </div>
+      <div class="fg-sent" tabindex="-1"><p class="fg-sent-h">Thank you, <span data-name>there</span>.</p><p>We got your message and will answer within one working day.</p><button class="link-u" type="button" data-again>Send another</button></div>
+    </form>
+    <p class="credit">Powered by <a href="https://formgong.com" rel="noopener">Formgong</a></p>
+  </div>
+</aside>
+
+<script src="js/vendor/gsap.min.js" defer></script>
+<script src="js/vendor/ScrollTrigger.min.js" defer></script>
+<script src="js/vendor/ScrollSmoother.min.js" defer></script>
+<script src="js/main.js" defer></script>
+</body>
+</html>
