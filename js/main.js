@@ -469,6 +469,35 @@ import { PRODUCTS } from "./config/catalog.js";
         else { a.className = "dyn"; box.insertBefore(a, box.firstChild); }
       });
     });
+    /* Footer: icon rows built only from values that exist in js/config/site.js */
+    var FI = {
+      phone: '<svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>',
+      wa: '<svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.6-4.6A8.5 8.5 0 1 1 8 19.6L3 21Z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-2-1-.8.8c-.9-.4-1.7-1.2-2.1-2.1l.8-.8-1-2L9 9.5Z"/></svg>',
+      mail: '<svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+      fb: '<svg class="fi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v6h4v-6h3l1-4h-4V8.5A.5.5 0 0 1 14 8Z"/></svg>',
+      ig: '<svg class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>'
+    };
+    var rows = [];
+    (c.phones || (c.phone ? [c.phone] : [])).forEach(function (p) { rows.push(["tel:" + p, FI.phone, p, true, false]); });
+    if (c.whatsapp) rows.push(["https://wa.me/" + String(c.whatsapp).replace(/\D/g, ""), FI.wa, L("واتساب", "WhatsApp"), false, true]);
+    if (c.email) rows.push(["mailto:" + c.email, FI.mail, c.email, true, false]);
+    $$("[data-footer-contact]").forEach(function (ul) {
+      $$(".dyn", ul).forEach(function (n) { n.parentNode.removeChild(n); });
+      rows.slice().reverse().forEach(function (r) {
+        var li = document.createElement("li"); li.className = "dyn";
+        var a = document.createElement("a"); a.href = r[0]; if (r[4]) { a.target = "_blank"; a.rel = "noopener"; }
+        a.innerHTML = r[1]; var s = document.createElement("span"); s.textContent = r[2]; if (r[3]) s.dir = "ltr"; a.appendChild(s);
+        li.appendChild(a); ul.insertBefore(li, ul.firstChild);
+      });
+    });
+    var soc = [];
+    if (SITE.social && SITE.social.facebook) soc.push([SITE.social.facebook, FI.fb, "Facebook"]);
+    if (SITE.social && SITE.social.instagram) soc.push([SITE.social.instagram, FI.ig, "Instagram"]);
+    if (c.whatsapp) soc.push(["https://wa.me/" + String(c.whatsapp).replace(/\D/g, ""), FI.wa, "WhatsApp"]);
+    $$("[data-social]").forEach(function (box) {
+      box.innerHTML = "";
+      soc.forEach(function (x) { var a = document.createElement("a"); a.href = x[0]; a.target = "_blank"; a.rel = "noopener"; a.setAttribute("aria-label", x[2]); a.innerHTML = x[1]; box.appendChild(a); });
+    });
     var list = $("[data-contact-list]");
     if (list) list.innerHTML = items.length
       ? items.map(function (i) { return '<li><a href="' + i[0] + '" dir="ltr">' + i[1] + "</a></li>"; }).join("")
