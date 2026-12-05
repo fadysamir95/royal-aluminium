@@ -1,0 +1,12 @@
+{
+  "name": "royal-aluminium",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "ROYAL | Aluminum Works, Trading & System - website and quotation calculator",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "build": "node scripts/check.mjs"
+  }
+}

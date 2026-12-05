@@ -1,65 +1,53 @@
-# Lucerna: a lighting maker site with Formgong forms
+# ROYAL | Aluminum Works, Trading & System
 
-**Live demo:** https://lucerna.formgong.com · Download: the [latest release](https://github.com/formgong-hq/lucerna-template/releases/latest) zip.
+رويال لأعمال الألومونيوم — Cairo, Egypt.
 
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/formgong-hq/lucerna-template) [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fformgong-hq%2Flucerna-template&project-name=lucerna&repository-name=lucerna)
+This site is the **Lucerna** one-page template (MIT, by Formgong) customised for ROYAL. The template's design, layout,
+components, typography, colours and GSAP motion are unchanged; the content is now Arabic (RTL, default) with an English
+switch, and a new **quotation calculator** page (`quote.html`) was added in the same design language.
 
-Each button copies the site to your GitHub and publishes it. Then replace both `fk_your_access_key` in `index.html` of your copy with your Formgong access key (free at https://formgong.com/new) and commit: the host republishes on its own.
+```
+npm start        # local preview on http://localhost:8080 (zero-dependency server)
+npm test         # unit tests: pricing engine + validation
+npm run build    # deploy check: tests, branding rules, coordinates, links/imports/syntax
+```
 
-A one-page template for a maker or seller of LED lighting, in `index.html` with `css/style.css` and `js/main.js`. Motion runs on GSAP with ScrollTrigger and ScrollSmoother (smooth scrolling), self-hosted in `js/vendor`. The demo brand, Fulgor, its products, numbers and projects are fictional.
+No framework and no build step: deploy the folder as-is to any static host.
 
-- **Loader.** On a black screen a dim light sweeps over the wordmark, it goes dark, then switches fully on like a tube warming up, and the screen fades away.
-- **Header.** The logo, a frosted pill with the main links, and Contact, Search and Trade area on the right. "Products & Applications" opens a mega menu with categories. The search lists products as you type. The header hides on the way down and comes back on the way up. On phones a burger opens a panel that drops from the top.
-- **Hero.** Two full-screen slides that wipe from one to the next, with the text rising in and a line under 01 / 02 that moves to the current slide.
-- **Highlights.** A grid of cards (technical sheets, products, a counting number, dealers, the catalogue) that rise in a wave and drift at different speeds as you scroll.
-- **Projects.** A strip of project photos you drag sideways, with a turning "drag" badge; the dots on each photo name the products used.
-- **About and lighting zones.** A house at dusk with five switches; each one lights its own part of the picture.
-- **Values.** Five stacked cards; one is open at a time.
-- **Footer.** A deep blue footer with a big line, link columns (they fold on phones) and the legal line.
-- **Forms.** Contact (the Contact button and "Write to us") in a side drawer, and a trade account request under the person icon.
+## What changed vs. the template
+- `index.html`: same sections (preloader, header + mega menu + search, hero slider, highlights grid, projects strip,
+  house "switches", stacked values, footer, contact drawer) with ROYAL content in Arabic/English (`data-en*` attributes).
+- `quote.html` (new): the calculator. Header, mobile menu, footer and drawer are the same as the home page.
+- `css/style.css`: original styles untouched at the top; ROYAL additions, RTL overrides and calculator styles appended.
+- `js/main.js`: original behaviour kept; now a module, tolerant of pages without every section, with language switch,
+  data-driven mega menu / search (from the calculator's product catalogue) and contact details from config.
+- `img/`: removed lamp/catalogue images; added vector product drawings `p-*.svg`. The remaining photos are the template's
+  generated samples that show glass and windows. They are labelled as illustrative and are **not** ROYAL projects.
+- Fonts: Poppins (template) + Cairo (Arabic fallback), both self-hosted in `fonts/`.
 
-## English
+## Calculator architecture
+| Path | Purpose |
+|---|---|
+| `js/config/site.js` | Brand, contact info (**null until provided**), coordinates, Google Maps URLs, API endpoints |
+| `js/config/catalog.js` | Products, profile systems, opening systems, glass, options + compatibility. **No prices** |
+| `js/config/pricing.js` | **All prices / formulas** (sample, non-production values) |
+| `js/pricing/engine.js` | Pure engine: sqm, linear, unit, fixed, percent, named formulas. No DOM/UI |
+| `js/quote/state.js`, `ui.js`, `message.js` | Form state (persisted locally), UI, Arabic WhatsApp message |
+| `js/services/submit.js` | Delivery adapter (backend integration point) + request reference |
+| `js/validation.js` | Arabic-digit parsing, Egyptian mobile validation |
 
-**Set up the forms**
+## Before going live
+1. **Forms (template mechanism):** replace every `fk_your_access_key` in `index.html` and `quote.html` with your Formgong
+   access key (free at https://formgong.com/new). Until then the contact / site-visit forms show an error instead of sending.
+2. `js/config/site.js`: phone, WhatsApp (digits only, e.g. `2010xxxxxxxx`), email, working hours. Anything left `null` is
+   hidden or disabled, never faked.
+3. `js/config/pricing.js`: replace the sample numbers with real prices and set `meta.isSample = false` (removes the
+   "sample pricing" banners). A rate left `null` automatically triggers a manual-quotation message.
+4. `js/config/catalog.js`: confirm the real profile systems/brands, products and `availability`.
+5. Replace the template's sample photos in `img/` (keep file names) with real ROYAL photography.
+6. Backend: set `SITE.api.quotationEndpoint` (POST JSON). The server must **recompute the price** from `items`
+   (`js/pricing/engine.js` runs unchanged in Node) and not trust the `estimate` field.
+7. Add the production domain (canonical / `og:url` / `og:image` / JSON-LD `url`).
 
-1. Create a form in the Formgong dashboard (free at https://formgong.com/new) and copy its access key.
-2. In `index.html`, replace both `fk_your_access_key` with that key (both forms may share one key, or give each its own).
-
-The contact form sends `name`, `email`, `company`, `project` and `message`; the trade form sends `name`, `email` and `company`. A hidden `subject` tells them apart. Each form has a `botcheck` honeypot, shows "thank you" only when the server answers `success: true`, and shows the error otherwise.
-
-**Edit**
-
-- Colours are the variables at the top of `css/style.css` (`--bg`, `--ink`, `--sun`, `--cobalt`).
-- The search list is the `products` array in `js/main.js`.
-- With `prefers-reduced-motion: reduce` there is no loader, the slider does not advance on its own, and nothing drifts or spins.
-
-**Images.** The photos were generated for this template with FLUX 1.1 [pro] ultra (Black Forest Labs) and saved as WebP. They show no people, text or logos. You may use them in your own site. Replace them with your own photos, keeping the file names.
-
-**Font.** Poppins, served from `fonts/` (the Latin files Google Fonts serves). Licence in `fonts/OFL.txt`:
-
-> Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins)
->
-> This Font Software is licensed under the SIL Open Font License, Version 1.1.
-
-**Scripts.** GSAP 3.13 (gsap, ScrollTrigger, ScrollSmoother) under GreenSock's standard no-charge license, see `js/vendor/GSAP-LICENSE.txt`.
-
-## Українська
-
-Односторінковий шаблон для виробника LED-освітлення. На сторінці по черзі:
-
-- лоадер, де світло промальовує логотип і вмикається;
-- шапка з «пігулкою» меню, мегаменю, пошуком і панеллю для телефона;
-- слайдер на весь екран;
-- картки, що рухаються з різною швидкістю під час скролу;
-- стрічка проєктів, яку тягнуть убік;
-- будинок із п'ятьма вимикачами зон світла;
-- п'ять карток цінностей, що складаються стосом;
-- темно-синій підвал.
-
-**Форми:** замініть обидва `fk_your_access_key` в `index.html` на ключ форми з кабінету Формгонг. Форма контакту надсилає ім'я, пошту, компанію, тип проєкту й повідомлення; форма торгового доступу — ім'я, пошту та компанію.
-
-**Картинки:** фото згенеровано для цього шаблону моделлю FLUX 1.1 [pro] ultra. Замініть їх своїми, зберігши назви файлів.
-
-## License
-
-MIT, see `LICENSE`. Fonts: SIL OFL 1.1. GSAP: GreenSock standard license.
+## Licences
+Template: MIT, see `LICENSE`. Fonts: SIL OFL 1.1 (`fonts/OFL.txt`). GSAP: GreenSock standard license (`js/vendor/GSAP-LICENSE.txt`).

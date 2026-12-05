@@ -1,5 +1,9 @@
-/* Lucerna — page script. GSAP 3.13 + ScrollTrigger + ScrollSmoother (self-hosted, js/vendor).
-   Timings, eases and offsets follow the reference site one for one. */
+/* ROYAL — page script (template: Lucerna). GSAP 3.13 + ScrollTrigger + ScrollSmoother (self-hosted, js/vendor).
+   Loaded as a module so it can share i18n and site config with the quotation calculator. It runs on
+   index.html and quote.html: every section block below skips itself when its markup is not on the page. */
+import { t, L, getLang, setLang, applyDom } from "./i18n.js";
+import { SITE } from "./config/site.js";
+import { PRODUCTS } from "./config/catalog.js";
 (function () {
   "use strict";
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -19,7 +23,7 @@
     window.__PRELOADER_DONE__ = true;
     window.dispatchEvent(new Event("preloader:done"));
   }
-  if (reduce) { if (pre) pre.remove(); preloaderDone(); }
+  if (!pre || reduce) { if (pre) pre.remove(); preloaderDone(); }
   else {
     var dim = $(".pre-dim", pre), on = $(".pre-on", pre);
     var tl = gsap.timeline();
@@ -38,7 +42,7 @@
 
   /* ---------- Smooth scroll: ScrollSmoother, smooth 1.5, created when the preloader ends ---------- */
   function makeSmoother() {
-    if (reduce || smoother) return;
+    if (reduce || smoother || !$("#smooth-wrapper")) return;
     smoother = ScrollSmoother.create({ wrapper: "#smooth-wrapper", content: "#smooth-content", smooth: 1.5, effects: true });
     ScrollTrigger.refresh();
   }
@@ -57,7 +61,7 @@
   /* ---------- 1. Hero slider ---------- */
   var navItems = $$(".nav-item"), hl = $(".nav-hl"), cur = 0, busy = false;
   var slideSel = function (i) { return "#slide-" + i; };
-  var textSel = function (i) { return slideSel(i) + " h1, " + slideSel(i) + " .h1, " + slideSel(i) + " p"; };
+  var textSel = function (i) { return slideSel(i) + " h1, " + slideSel(i) + " .h1, " + slideSel(i) + " p, " + slideSel(i) + " .hero-cta"; };
   function hlLeft(i) { var r = navItems[i].getBoundingClientRect(); return r.left + r.width / 2 - hl.offsetWidth / 2; }
   function heroFinal() {
     gsap.set(slideSel(0), { autoAlpha: 1, clipPath: "inset(0% 0% 0% 0%)" });
@@ -76,7 +80,7 @@
     gsap.set(hl, { left: hlLeft(0) });
     gsap.to(hl, { autoAlpha: 1, duration: .25, delay: 1 });
   }
-  if (reduce) heroFinal(); else setTimeout(heroIntro, HOLD);
+  if (!hl) { /* no hero on this page */ } else if (reduce) heroFinal(); else setTimeout(heroIntro, HOLD);
   navItems.forEach(function (b, n) {
     b.addEventListener("click", function () {
       if (n === cur || busy) return;
@@ -90,11 +94,12 @@
       cur = n;
     });
   });
-  window.addEventListener("resize", function () { if (gsap.getProperty(hl, "opacity") > 0) gsap.set(hl, { left: hlLeft(cur) }); });
+  window.addEventListener("resize", function () { if (hl && gsap.getProperty(hl, "opacity") > 0) gsap.set(hl, { left: hlLeft(cur) }); });
 
   /* ---------- 2. Highlights: text rises, cards tilt up from the edges ---------- */
   (function () {
     var sec = $(".sec2"), txt = $$(".sec2-text p, .sec2-text h2"), cards = $$(".grid > *");
+    if (!sec) return;
     function reset() {
       if (reduce) { gsap.set(txt, { yPercent: 0, opacity: 1, clearProps: "transform" }); gsap.set(cards, { y: 0, opacity: 1, rotateX: 0, clearProps: "transform" }); return; }
       gsap.set(txt, { yPercent: 100, opacity: 0 });
@@ -129,6 +134,7 @@
   /* ---------- 3. Projects ---------- */
   (function () {
     var sec = $(".sec4"), track = $("#track"), arrowSvg = $(".circ-text");
+    if (!sec) return;
     var parts = [$(".info-text"), track, arrowSvg].filter(Boolean);
     function reset() { if (reduce) gsap.set(parts, { autoAlpha: 1, y: 0, clearProps: "transform" }); else gsap.set(parts, { autoAlpha: 0, y: 24 }); }
     function play() { if (!reduce) gsap.to(parts, { autoAlpha: 1, y: 0, duration: .9, ease: "power3.out", stagger: .12, overwrite: true, clearProps: "transform" }); }
@@ -203,6 +209,7 @@
   /* ---------- 4. About: text rises; the picture grows from 70% while scrolling (scrub) ---------- */
   (function () {
     var sec = $(".sec5"), kids = $$(".sec5-text > *"), wrap = $(".img-wrap"), inner = $(".img-inner"), controls = $(".controls");
+    if (!sec) return;
     function reset() { if (reduce) gsap.set(kids, { autoAlpha: 1, y: 0, clearProps: "transform" }); else gsap.set(kids, { autoAlpha: 0, y: 24 }); }
     function play() { if (!reduce) gsap.to(kids, { autoAlpha: 1, y: 0, duration: .9, ease: "power3.out", stagger: .12, overwrite: true, clearProps: "transform" }); }
     reset();
@@ -232,6 +239,7 @@
   /* ---------- 5. Values: earlier cards slide up (y = -section height, .8s power2.inOut) ---------- */
   (function () {
     var sec = $(".sec3"), tabs = $$(".tab"), nav = $(".top-nav"), n = tabs.length, at = 0, tweens = [];
+    if (!sec) return;
     function build() {
       tweens.forEach(function (t) { if (t) t.kill(); });
       var h = sec.offsetHeight;
@@ -264,14 +272,26 @@
 
   /* ---------- Header: mega menu ---------- */
   var hdr = $("#hdr"), megaBtn = $(".has-mega"), mega = $("#mega"), backdrop = $(".mega-backdrop"), megaOpen = false;
+  var QUOTE = "quote.html";
+  // Mega menu content: [label ar, label en, product id in js/config/catalog.js]
   var cats = [
-    ["Indoor lighting", ["Downlights", "Tracklights", "Decorative", "Panels", "Battens"]],
-    ["Outdoor lighting", ["Street lights", "Floodlights", "Bollards", "Wall lights", "In-ground"]],
-    ["Strips & Neon", ["24 V strips", "COB strips", "Neon flex", "Profiles", "Drivers"]],
-    ["Lamps & Trims", ["GU10 lamps", "E27 bulbs", "Fixed trims", "Tilting trims"]],
-    ["Industry & Emergency", ["High-bays", "Linear IP65", "Exit signs", "Emergency kits"]],
-    ["Smart Control", ["Wi-Fi drivers", "Remotes", "Sensors", "DALI"]]
+    { n: ["الشبابيك", "Windows"], items: [["شباك ألوميتال", "Aluminum window", "window"], ["شباك سحب", "Sliding window", "sliding"], ["شباك مفصلي", "Hinged window", "hinged"]] },
+    { n: ["الأبواب", "Doors"], items: [["باب ألوميتال", "Aluminum door", "door"]] },
+    { n: ["المطابخ", "Kitchens"], items: [["مطبخ ألوميتال", "Aluminum kitchen", "kitchen"]] },
+    { n: ["القواطع", "Partitions"], items: [["قاطع زجاج وألوميتال", "Glass & aluminum partition", "partition"]] },
+    { n: ["الواجهات", "Facades"], items: [["واجهة زجاج وألوميتال", "Glass & aluminum facade", "facade"]] },
+    { n: ["شغل مخصص", "Custom work"], items: [["شغل ألوميتال مخصص", "Custom aluminum work", "custom"]] }
   ];
+  var spaces = [["شقق سكنية", "Apartments"], ["فيلات", "Villas"], ["محلات", "Shops"], ["مكاتب", "Offices"], ["مطاعم وكافيهات", "Restaurants & cafes"], ["مصانع ومخازن", "Workshops & warehouses"]];
+  var megaCat = 0;
+  function pick(pair) { return getLang() === "ar" ? pair[0] : pair[1]; }
+  function renderMega() {
+    var c = cats[megaCat];
+    $$(".mega-cat").forEach(function (o) { o.classList.toggle("is-on", +o.dataset.cat === megaCat); });
+    $("[data-mega-h]").textContent = pick(c.n);
+    $("[data-mega-a]").innerHTML = c.items.map(function (i) { return '<li><a href="' + QUOTE + "?product=" + i[2] + '">' + pick(i) + "</a></li>"; }).join("");
+    $("[data-mega-b]").innerHTML = spaces.map(function (p) { return '<li><a href="' + QUOTE + '">' + pick(p) + "</a></li>"; }).join("");
+  }
   var megaParts = [$("[data-mega-body]"), $("[data-mega-feat]")];
   function openMega() {
     megaOpen = true; megaBtn.setAttribute("aria-expanded", "true");
@@ -293,26 +313,22 @@
   $$(".mega-cat").forEach(function (b) {
     b.addEventListener("click", function () {
       if (b.classList.contains("is-on")) return;
-      var c = cats[+b.dataset.cat];
       gsap.timeline({ defaults: { duration: reduce ? 0 : .25, ease: "power2.out" } })
         .to(megaParts, { y: 6, autoAlpha: 0, overwrite: "auto" })
-        .add(function () {
-          $$(".mega-cat").forEach(function (o) { o.classList.toggle("is-on", o === b); });
-          $("[data-mega-h]").textContent = c[0]; $("[data-mega-name]").textContent = b.textContent;
-          $("[data-mega-a]").innerHTML = c[1].map(function (t) { return '<li><a href="#projects">' + t + "</a></li>"; }).join("");
-        })
+        .add(function () { megaCat = +b.dataset.cat; renderMega(); })
         .fromTo(megaParts, { y: 6, autoAlpha: 0 }, { y: 0, autoAlpha: 1, overwrite: "auto" });
     });
   });
 
   /* Search: the input grows out of the circle (.5s) */
   var sBar = $("#searchBar"), sBtn = $("#searchBtn"), q = $("#q"), res = $("#results");
-  var products = ["VEGA 3CCT linear profile", "VEGA T connector", "NOVA 13 W recessed line", "ORB pendant", "ARGO high-bay", "TERA 3CCT floodlight", "CIRA 3CCT IP54 panel", "HALO 3CCT ring pendant", "Strip 24 V COB 130 lm/W", "Neon flex 24 V", "4-wire track"];
   function renderRes() {
-    var t = q.value.trim().toLowerCase();
-    if (!t) { res.hidden = true; return; }
-    var list = products.filter(function (p) { return p.toLowerCase().indexOf(t) > -1; }).slice(0, 6);
-    res.innerHTML = list.length ? list.map(function (p) { return '<li><a href="#projects">' + p + " <small>View</small></a></li>"; }).join("") : '<li><a href="#highlights">No match <small>See all</small></a></li>';
+    var term = q.value.trim().toLowerCase();
+    if (!term) { res.hidden = true; return; }
+    var list = PRODUCTS.filter(function (p) { return [p.name.ar, p.name.en, p.short.ar, p.short.en].join(" ").toLowerCase().indexOf(term) > -1; }).slice(0, 6);
+    res.innerHTML = list.length
+      ? list.map(function (p) { return '<li><a href="' + QUOTE + "?product=" + p.id + '">' + t(p.name) + " <small>" + L("احسب التكلفة", "Get a quote") + "</small></a></li>"; }).join("")
+      : '<li><a href="' + QUOTE + '">' + L("لا نتائج", "No match") + " <small>" + L("ابدأ عرض سعر", "Start a quote") + "</small></a></li>";
     res.hidden = false;
   }
   function setSearch(open) {
@@ -414,17 +430,46 @@
     var send = $("button[type=submit]", form), label = $("[data-label]", form), status = $("[data-status]", form), text = label.textContent;
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      send.disabled = true; label.textContent = "Sending…"; status.textContent = ""; status.classList.remove("err");
+      send.disabled = true; label.textContent = L("جاري الإرسال…", "Sending…"); status.textContent = ""; status.classList.remove("err");
       var first = ((form.elements.namedItem("name") || {}).value || "").trim().split(/\s+/)[0];
       fetch(form.action, { method: "POST", headers: { Accept: "application/json" }, body: new FormData(form) })
         .then(function (r) { return r.json().catch(function () { return null; }); })
         .then(function (res) {
-          if (res && res.success === true) { $("[data-name]", form).textContent = first || "there"; form.reset(); form.classList.add("is-sent"); $(".fg-sent", form).focus(); }
-          else { status.textContent = (res && res.message) || "Could not send. Please try again."; status.classList.add("err"); }
+          if (res && res.success === true) { $("[data-name]", form).textContent = first || ""; form.reset(); form.classList.add("is-sent"); $(".fg-sent", form).focus(); }
+          else { status.textContent = L("تعذر الإرسال. حاول مرة أخرى.", "Could not send. Please try again."); status.classList.add("err"); }
         })
-        .catch(function () { status.textContent = "Could not send. Check your connection and try again."; status.classList.add("err"); })
-        .finally(function () { send.disabled = false; label.textContent = text; });
+        .catch(function () { status.textContent = L("تعذر الإرسال. تأكد من الاتصال وحاول مرة أخرى.", "Could not send. Check your connection and try again."); status.classList.add("err"); })
+        .finally(function () { send.disabled = false; label.textContent = getLang() === "en" ? (label.dataset.en || text) : (label.dataset.ar || text); });
     });
     $("[data-again]", form).addEventListener("click", function () { form.classList.remove("is-sent"); form.elements.namedItem("name").focus(); });
   });
+
+  /* ---------- Contact details from js/config/site.js (only values that exist are shown) ---------- */
+  function renderContact() {
+    var c = SITE.contact, items = [];
+    if (c.phone) items.push(["tel:" + c.phone, c.phone]);
+    if (c.whatsapp) items.push(["https://wa.me/" + String(c.whatsapp).replace(/\D/g, ""), "WhatsApp"]);
+    if (c.email) items.push(["mailto:" + c.email, c.email]);
+    $$("[data-contact-links]").forEach(function (box) {
+      $$(".dyn", box).forEach(function (n) { n.parentNode.removeChild(n); });
+      items.forEach(function (i) {
+        var a = document.createElement("a"); a.href = i[0]; a.textContent = i[1]; a.dir = "ltr";
+        if (box.tagName === "UL") { var li = document.createElement("li"); li.className = "dyn"; li.appendChild(a); box.insertBefore(li, box.firstChild); }
+        else { a.className = "dyn"; box.insertBefore(a, box.firstChild); }
+      });
+    });
+    var list = $("[data-contact-list]");
+    if (list) list.innerHTML = items.length
+      ? items.map(function (i) { return '<li><a href="' + i[0] + '" dir="ltr">' + i[1] + "</a></li>"; }).join("")
+      : '<li class="muted">' + L("بيانات التواصل المباشر (هاتف / واتساب / بريد) ستُضاف قريبًا.", "Direct contact details (phone / WhatsApp / email) will be added soon.") + "</li>";
+  }
+
+  /* ---------- Language: Arabic (default) / English ---------- */
+  $$("#langBtn, .lang-btn-m").forEach(function (b) { b.addEventListener("click", function () { setLang(getLang() === "ar" ? "en" : "ar"); }); });
+  document.addEventListener("langchange", function () {
+    renderMega(); renderRes(); renderContact();
+    if (hl && gsap.getProperty(hl, "opacity") > 0) gsap.set(hl, { left: hlLeft(cur) });
+    setTimeout(function () { ScrollTrigger.refresh(); }, 50);
+  });
+  applyDom(); renderMega(); renderContact();
 })();
