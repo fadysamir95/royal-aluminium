@@ -49,7 +49,7 @@ import { PRODUCTS } from "./config/catalog.js";
   if (window.__PRELOADER_DONE__) makeSmoother(); else window.addEventListener("preloader:done", makeSmoother, { once: true });
   function scrollToEl(el) {
     if (!el) return;
-    if (smoother) smoother.scrollTo(el, true, "top top"); else el.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+    if (smoother) smoother.scrollTo(el, true, "top 76px"); else el.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
   }
   document.addEventListener("click", function (e) {
     var a = e.target.closest('a[href^="#"]'); if (!a) return;
@@ -127,19 +127,11 @@ import { PRODUCTS } from "./config/catalog.js";
     ScrollTrigger.create({ trigger: sec, start: "top bottom", end: "bottom top", onToggle: function (s) { if (!s.isActive) reset(); } });
   })();
 
-  /* Card hovers: text slides up 1s power2.out, description fades in; back .8s power1.out */
+  /* Product cards: titles + descriptions stay visible; hover lift / zoom is CSS. The arrow button animates here. */
   $$(".card-img").forEach(function (c) {
-    var ct = $(".ct", c), d = $(".ct-desc", c), off = c.classList.contains("dealers") ? 35 : 20, arr = $(".arrow-btn", c), ic = $(".ic", arr);
-    c.addEventListener("mouseenter", function () { gsap.to(ct, { y: 0, duration: 1, ease: "power2.out" }); gsap.to(d, { autoAlpha: 1, duration: 1, ease: "power2.out" }); });
-    c.addEventListener("mouseleave", function () { gsap.to(ct, { y: off, duration: .8, ease: "power1.out" }); gsap.to(d, { autoAlpha: 0, duration: .8, ease: "power1.out" }); });
-    gsap.set(ct, { y: off });
-    arr.addEventListener("mouseenter", function () { gsap.to(arr, { background: "#ffffff", duration: .8, ease: "power1.out" }); gsap.to(ic, { rotate: 45, duration: .4, ease: "power1.out" }); gsap.to(arr, { color: "#000000", duration: .8, ease: "power1.out" }); });
-    arr.addEventListener("mouseleave", function () { gsap.to(arr, { background: "rgba(255,255,255,0)", duration: .8, ease: "power1.out" }); gsap.to(ic, { rotate: 0, duration: .4, ease: "power1.out" }); gsap.to(arr, { color: "#ffffff", duration: .8, ease: "power1.out" }); });
-  });
-  $$(".prod").forEach(function (c) {
-    var pt = $(".pt", c), d = $(".pt-desc", c);
-    c.addEventListener("mouseenter", function () { if (isPhone()) return; gsap.to(pt, { y: 0, duration: 1, ease: "power2.out" }); gsap.to(d, { autoAlpha: 1, duration: 1, ease: "power2.out" }); });
-    c.addEventListener("mouseleave", function () { if (isPhone()) return; gsap.to(pt, { y: 20, duration: .8, ease: "power1.out" }); gsap.to(d, { autoAlpha: 0, duration: .8, ease: "power1.out" }); });
+    var arr = $(".arrow-btn", c), ic = $(".ic", arr);
+    c.addEventListener("mouseenter", function () { gsap.to(arr, { background: "#ffffff", color: "#102b55", duration: .5, ease: "power2.out" }); gsap.to(ic, { rotate: 45, duration: .4, ease: "power2.out" }); });
+    c.addEventListener("mouseleave", function () { gsap.to(arr, { background: "rgba(255,255,255,0)", color: "#ffffff", duration: .5, ease: "power2.out" }); gsap.to(ic, { rotate: 0, duration: .4, ease: "power2.out" }); });
   });
 
   /* ---------- 3. Projects ---------- */
@@ -282,7 +274,11 @@ import { PRODUCTS } from "./config/catalog.js";
   })();
 
   /* ---------- Header: mega menu ---------- */
-  var hdrScrolled = function () { var h = $("#hdr"); if (h) h.classList.toggle("is-scrolled", (window.scrollY || 0) > 24); };
+  var hdrScrolled = function () {
+    var h = $("#hdr"); if (!h) return;
+    var y = window.scrollY || 0, on = h.classList.contains("is-scrolled");
+    if (!on && y > 40) h.classList.add("is-scrolled"); else if (on && y < 10) h.classList.remove("is-scrolled");
+  };
   window.addEventListener("scroll", hdrScrolled, { passive: true }); hdrScrolled();
   var hdr = $("#hdr"), megaBtn = $(".has-mega"), mega = $("#mega"), backdrop = $(".mega-backdrop"), megaOpen = false;
   var QUOTE = "quote.html";
