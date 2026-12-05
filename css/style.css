@@ -7,16 +7,16 @@
 @font-face{font-family:Poppins;font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/poppins-600.woff2) format("woff2")}
 
 :root{
-  --bg:#f7f6f3;          /* warm off-white page */
+  --bg:#f5f7fa;          /* cool off-white page (ROYAL) */
   --white:#fff;
-  --ink:#1d2230;         /* text, dark surfaces */
-  --ink-2:#3a4152;       /* body copy */
-  --muted:#6b7080;       /* small labels (4.9:1 on --bg) */
-  --line:#e4e2dc;
-  --sun:#ffb800;         /* sunny yellow accent */
-  --cobalt:#1f4fe0;      /* cobalt accent (white text 6.3:1) */
-  --cobalt-d:#173cb0;
-  --glass:rgba(29,34,48,.64);
+  --ink:#17243a;         /* text, dark surfaces */
+  --ink-2:#34445c;       /* body copy */
+  --muted:#66727f;       /* small labels (4.6:1 on --bg) */
+  --line:#dfe5ec;
+  --sun:#0c9baa;         /* teal accent (was template yellow) */
+  --cobalt:#102b55;      /* ROYAL navy (white text 14:1) */
+  --cobalt-d:#091d3b;
+  --glass:rgba(16,43,85,.72);
 }
 *,*::before,*::after{box-sizing:border-box}
 html{background:var(--bg);overflow-x:hidden;-webkit-text-size-adjust:100%}
@@ -146,7 +146,7 @@ ul{list-style:none;margin:0;padding:0}
 .card-img,.stat{position:relative;display:block;aspect-ratio:var(--ratio);border-radius:1.25rem;overflow:hidden;color:#fff}
 .card-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .card-img::before{content:"";position:absolute;inset:auto 0 0 0;height:42%;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);z-index:1}
-.card-img::after{content:"";position:absolute;inset:0;background:linear-gradient(358.17deg,rgba(20,24,36,.8) 32%,rgba(20,24,36,0) 98%);z-index:1}
+.card-img::after{content:"";position:absolute;inset:0;background:linear-gradient(358.17deg,rgba(9,29,59,.8) 32%,rgba(9,29,59,0) 98%);z-index:1}
 .ct{position:absolute;left:1.25rem;bottom:1.25rem;right:calc(56px + 12px + 20px);z-index:2;display:flex;flex-direction:column;transform:translateY(20px)}
 .dealers .ct{transform:translateY(35px)}
 .ct-main{font-weight:600;font-size:clamp(14px,1.6vw,18px);line-height:1.35}

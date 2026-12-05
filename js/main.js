@@ -88,7 +88,7 @@ import { PRODUCTS } from "./config/catalog.js";
       var t = gsap.timeline({ onComplete: function () { busy = false; } });
       t.to(slideSel(cur), { autoAlpha: 0, clipPath: "inset(0% 100% 0% 0%)", duration: reduce ? 0 : .6, ease: "power3.inOut" })
        .fromTo(slideSel(n), { autoAlpha: 0, clipPath: "inset(0% 0% 0% 100%)" }, { autoAlpha: 1, clipPath: "inset(0% 0% 0% 0%)", duration: reduce ? 0 : .6, ease: "power3.inOut" }, "-=0.3")
-       .fromTo(textSel(n), { yPercent: 100, opacity: 0 }, { yPercent: 0, opacity: 1, stagger: .1, duration: reduce ? 0 : .6, ease: "power3.out" }, "-=0.2");
+       .fromTo(textSel(n), { yPercent: 100, opacity: 0, y: 0 }, { yPercent: 0, y: 0, opacity: 1, stagger: .1, duration: reduce ? 0 : .6, ease: "power3.out" }, "-=0.2");
       t.to(hl, { left: hlLeft(n), duration: .25, ease: "power2.out" }, 0);
       navItems.forEach(function (o, k) { o.classList.toggle("is-on", k === n); o.setAttribute("aria-selected", k === n); });
       cur = n;
@@ -400,7 +400,7 @@ import { PRODUCTS } from "./config/catalog.js";
   });
 
   /* ---------- Silk backgrounds (footer, number card): a small WebGL shader of drifting satin light ---------- */
-  var PALETTES = { ink: [[.078, .141, .31], [.43, .55, .86]], sun: [[1, .62, .05], [1, .93, .62]] };
+  var PALETTES = { ink: [[.035, .114, .231], [.09, .29, .52]], sun: [[.047, .608, .667], [.867, .949, .957]] };
   $$("canvas.silk").forEach(function (cv) {
     var gl = cv.getContext("webgl", { antialias: false, premultipliedAlpha: false });
     var pal = PALETTES[cv.dataset.silk] || PALETTES.ink;
