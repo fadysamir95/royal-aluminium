@@ -61,7 +61,7 @@ import { PRODUCTS } from "./config/catalog.js";
   /* ---------- 1. Hero slider ---------- */
   var navItems = $$(".nav-item"), hl = $(".nav-hl"), cur = 0, busy = false;
   var slideSel = function (i) { return "#slide-" + i; };
-  var textSel = function (i) { return slideSel(i) + " h1, " + slideSel(i) + " .h1, " + slideSel(i) + " p, " + slideSel(i) + " .hero-cta"; };
+  var textSel = function (i) { return slideSel(i) + " h1, " + slideSel(i) + " .h1, " + slideSel(i) + " p, " + slideSel(i) + " .hero-cta, " + slideSel(i) + " .hero-trust"; };
   function hlLeft(i) { var r = navItems[i].getBoundingClientRect(); return r.left + r.width / 2 - hl.offsetWidth / 2; }
   function heroFinal() {
     gsap.set(slideSel(0), { autoAlpha: 1, clipPath: "inset(0% 0% 0% 0%)" });
@@ -92,6 +92,17 @@ import { PRODUCTS } from "./config/catalog.js";
       t.to(hl, { left: hlLeft(n), duration: .25, ease: "power2.out" }, 0);
       navItems.forEach(function (o, k) { o.classList.toggle("is-on", k === n); o.setAttribute("aria-selected", k === n); });
       cur = n;
+      setProgress(n);
+    });
+  });
+  /* Progress bar + prev/next arrows (they reuse the numbered buttons, so all transitions stay in one place) */
+  var sliderNav = $(".slider-nav");
+  function setProgress(n) { if (sliderNav) sliderNav.style.setProperty("--p", (n + 1) / navItems.length); }
+  setProgress(0);
+  $$(".nav-arrow").forEach(function (a) {
+    a.addEventListener("click", function () {
+      var d = a.dataset.dir === "next" ? 1 : -1;
+      navItems[(cur + d + navItems.length) % navItems.length].click();
     });
   });
   window.addEventListener("resize", function () { if (hl && gsap.getProperty(hl, "opacity") > 0) gsap.set(hl, { left: hlLeft(cur) }); });
